@@ -1,0 +1,29 @@
+Same fixture in both checkouts. Stellar CLI is mocked; no RPC call.
+
+Baseline 3.14.2
+$ ctg wire --source alice
+ℹ Network: testnet (config)
+✔ Wire complete
+ℹ   vault.registry
+
+$ ctg smoke --source alice
+ℹ Network: testnet (config)
+✖ vault.registry — expect failed
+ℹ   got: "C5555555555555555555555555555555555555555555555555555555"
+exit 1
+
+Local fix
+$ ctg smoke --source alice
+ℹ Network: testnet (config)
+✔ vault.registry
+✔ Smoke passed (1 read)
+exit 0
+
+$ ctg estimate verify --help
+Usage: caatinga estimate verify [options] <circuit>
+
+Estimate the on-chain CPU and memory budget for verifying a ZK proof (advisory)
+
+Options:
+  -n, --network <network>  Configured network name to check against
+  -h, --help               display help for command

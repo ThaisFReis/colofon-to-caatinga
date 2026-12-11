@@ -1,0 +1,73 @@
+
+> @caatinga/core@3.14.2 build <caatinga>/packages/core
+> tsup
+
+CLI Building entry: src/browser.ts, src/index.ts, src/runtime/requirements.ts
+CLI Using tsconfig: tsconfig.json
+CLI tsup v8.5.1
+CLI Using tsup config: <caatinga>/packages/core/tsup.config.ts
+CLI Target: es2022
+CLI Cleaning output folder
+ESM Build start
+CJS Build start
+CJS dist/browser.cjs              8.41 KB
+CJS dist/runtime/requirements.cjs 1.61 KB
+CJS dist/index.cjs                186.10 KB
+CJS ⚡️ Build success in 348ms
+ESM dist/browser.js              7.17 KB
+ESM dist/index.js                172.52 KB
+ESM dist/runtime/requirements.js 337.00 B
+ESM ⚡️ Build success in 348ms
+DTS Build start
+DTS ⚡️ Build success in 11422ms
+DTS dist/runtime/requirements.d.ts  288.00 B
+DTS dist/index.d.ts                 51.94 KB
+DTS dist/browser.d.ts               216.00 B
+DTS dist/browser-BQsgpo4f.d.ts      17.00 KB
+DTS dist/runtime/requirements.d.cts 288.00 B
+DTS dist/index.d.cts                51.94 KB
+DTS dist/browser.d.cts              217.00 B
+DTS dist/browser-BQsgpo4f.d.cts     17.00 KB
+
+ RUN  v2.1.9 <caatinga>/packages/core
+
+ ❯ src/contracts/run-smoke.test.ts (5 tests | 1 failed) 48ms
+   × runSmokeReads > checks postDeployRead with object placeholder 31ms
+     → expected [ { contract: 'registry', …(3) } ] to deeply equal [ { contract: 'registry', …(3) } ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/contracts/run-smoke.test.ts > runSmokeReads > checks postDeployRead with object placeholder
+AssertionError: expected [ { contract: 'registry', …(3) } ] to deeply equal [ { contract: 'registry', …(3) } ]
+
+- Expected
++ Received
+
+  Array [
+    Object {
+      "contract": "registry",
+      "method": "address",
+-     "passed": true,
++     "passed": false,
+      "result": "\"C5555555555555555555555555555555555555555555555555555555\"",
+    },
+  ]
+
+ ❯ src/contracts/run-smoke.test.ts:70:21
+     68|     });
+     69| 
+     70|     expect(results).toEqual([
+       |                     ^
+     71|       { contract: "registry", method: "address", result: output || und…
+     72|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  19:29:11
+   Duration  2.55s (transform 716ms, setup 0ms, collect 1.44s, tests 48ms, environment 1ms, prepare 329ms)
+
+undefined
+<caatinga>/packages/core:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/contracts/run-smoke.test.ts

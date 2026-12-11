@@ -1,0 +1,12 @@
+# C-client: changed tests against origin/main 934efd0 source (red), then with the fix (green)
+## red
+ ❯ src/client/transaction-simulate.test.ts (10 tests | 2 failed) 12ms
+   × transaction-simulate > keeps the contract error number when the SDK has no variant documentation 7ms
+   × transaction-simulate > reports an undocumented variant when a custom binding provides no error mapping 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ ❯ src/client/transaction-simulate.test.ts:62:80
+ ❯ src/client/transaction-simulate.test.ts:74:87
+      Tests  2 failed | 8 passed (10)
+## green
+ ✓ src/client/transaction-simulate.test.ts (10 tests) 13ms
+      Tests  10 passed (10)

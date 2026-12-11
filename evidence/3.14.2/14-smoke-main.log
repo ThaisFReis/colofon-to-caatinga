@@ -1,0 +1,33 @@
+
+ RUN  v2.1.9 <tmp>/ctg-main/packages/core
+
+ ❯ src/contracts/smoke-expect.repro.test.ts (3 tests | 1 failed) 53ms
+   × friction 14: smoke vs wire with an object expect > smoke passes with the object form (fails on main) 15ms
+     → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/contracts/smoke-expect.repro.test.ts > friction 14: smoke vs wire with an object expect > smoke passes with the object form (fails on main)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/contracts/smoke-expect.repro.test.ts:93:31
+     91|   it("smoke passes with the object form (fails on main)", async () => {
+     92|     const results = await runSmokeReads({ config: config(objectExpect)…
+     93|     expect(results[0].passed).toBe(true);
+       |                               ^
+     94|   });
+     95| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  10:56:23
+   Duration  1.08s (transform 319ms, setup 0ms, collect 530ms, tests 53ms, environment 0ms, prepare 93ms)
+

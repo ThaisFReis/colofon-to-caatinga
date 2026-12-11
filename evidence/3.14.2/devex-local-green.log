@@ -1,0 +1,24 @@
+
+ RUN  v2.1.9 <caatinga>/packages/core
+
+ ✓ src/contracts/run-smoke.test.ts (5 tests) 21ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  19:30:22
+   Duration  2.81s (transform 939ms, setup 0ms, collect 1.80s, tests 21ms, environment 1ms, prepare 247ms)
+
+
+ RUN  v2.1.9 <caatinga>/packages/client
+
+ ✓ src/client/transaction-simulate.test.ts (10 tests) 33ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  19:30:28
+   Duration  1.77s (transform 311ms, setup 0ms, collect 750ms, tests 33ms, environment 1ms, prepare 254ms)
+
+
+> caatinga@0.0.0 docs:check <caatinga>
+> node scripts/docs-check.mjs
+

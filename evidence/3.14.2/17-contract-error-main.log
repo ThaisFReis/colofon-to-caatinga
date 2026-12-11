@@ -1,0 +1,38 @@
+
+ RUN  v2.1.9 <tmp>/ctg-main/packages/client
+
+stdout | src/client/contract-error.repro.test.ts > friction 17: contract error without a doc comment > without a doc comment the code and the variant are both lost
+message: "Simulation for \"vault.claim\" returned a contract error: ."
+code:    CAATINGA_XDR_RESULT_FAILED
+cause:   {"message":""}
+
+ ❯ src/client/contract-error.repro.test.ts (2 tests | 1 failed) 35ms
+   × friction 17: contract error without a doc comment > without a doc comment the code and the variant are both lost 22ms
+     → expected 'Simulation for "vault.claim" returned…' to match /#3|AlreadyClaimed/
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/client/contract-error.repro.test.ts > friction 17: contract error without a doc comment > without a doc comment the code and the variant are both lost
+AssertionError: expected 'Simulation for "vault.claim" returned…' to match /#3|AlreadyClaimed/
+
+- Expected: 
+/#3|AlreadyClaimed/
+
++ Received: 
+"Simulation for \"vault.claim\" returned a contract error: ."
+
+ ❯ src/client/contract-error.repro.test.ts:49:25
+     47|     console.log("code:   ", err.code);
+     48|     console.log("cause:  ", JSON.stringify(err.cause));
+     49|     expect(err.message).toMatch(/#3|AlreadyClaimed/); // fails on main
+       |                         ^
+     50|   });
+     51| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  10:56:46
+   Duration  974ms (transform 146ms, setup 0ms, collect 401ms, tests 35ms, environment 0ms, prepare 159ms)
+

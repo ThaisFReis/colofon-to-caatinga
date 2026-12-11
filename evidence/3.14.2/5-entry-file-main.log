@@ -1,0 +1,16 @@
+ℹ Network: testnet (config)
+ℹ Building circuit "main" with curve bls12381...
+ℹ Using cached circom v2.1.9
+ℹ Compiling <tmp>/repro/zk5/circuits/main.circom...
+
+──────────────────────────────────────────────────
+  ✖ Error
+──────────────────────────────────────────────────
+  Command failed: ~/.caatinga/zk-tools/circom/2.1.9/circom-linux-amd64 <tmp>/repro/zk5/circuits/main.circom --r1cs --wasm --sym -p bls12381 -o <tmp>/repro/zk5/.artifacts/zk/main
+
+  Code: CAATINGA_COMMAND_FAILED
+
+  Hint: Input file does not exist: <tmp>/repro/zk5/circuits/main.circom
+previous errors were found
+──────────────────────────────────────────────────
+

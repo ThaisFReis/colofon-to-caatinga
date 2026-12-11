@@ -1,0 +1,9 @@
+$ ctg zk estimate verify main   # docs/tutorials/zk-project.md:56
+error: unknown command 'estimate'
+--- item 3
+file://<tmp>/repro/zkp/.artifacts/zk/main/main_js/generate_witness.js:1
+const wc  = require("./witness_calculator.js");
+            ^
+
+ReferenceError: require is not defined in ES module scope, you can use import instead
+This file is being treated as an ES module because it has a '.js' file extension and '<tmp>/repro/zkp/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.

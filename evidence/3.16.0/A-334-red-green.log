@@ -1,0 +1,35 @@
+# A-334: changed tests against origin/main 934efd0 source (red), then with the fix (green)
+## red
+ ❯ src/build/build-circuit.test.ts (5 tests | 1 failed) 41ms
+   × buildCircuit with imported MPC ceremony > writes the verification key to the selected crate 12ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ ❯ src/build/build-circuit.test.ts:119:5
+      Tests  1 failed | 4 passed (5)
+ ❯ src/invoke/invoke-verifier-trap.test.ts (10 tests | 1 failed) 40ms
+   × invokeVerifier against a verifier that still has the placeholder key > uses the configured verifier crate in the diagnosis 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ ❯ src/invoke/invoke-verifier-trap.test.ts:125:24
+      Tests  1 failed | 9 passed (10)
+ ❯ src/commands/zk-build.command.test.ts (13 tests | 4 failed) 29ms
+   × zk build command > uses each circuit's configured verifier crate with --embed-vk 10ms
+   × zk build command > rejects an invalid embedded verifier before building (undefined) 1ms
+   × zk build command > rejects an invalid embedded verifier before building (unknown) 1ms
+   × zk build command > rejects an invalid embedded verifier before building (verifier) 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ ❯ src/commands/zk-build.command.test.ts:266:32
+ ❯ src/commands/zk-build.command.test.ts:305:34
+      Tests  4 failed | 9 passed (13)
+ ❯ src/commands/zk-invoke.command.test.ts (7 tests | 1 failed) 28ms
+   × zk invoke command > checks the selected crate before invoking with --embed-vk 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ ❯ src/commands/zk-invoke.command.test.ts:247:34
+      Tests  1 failed | 6 passed (7)
+## green
+ ✓ src/build/build-circuit.test.ts (5 tests) 32ms
+      Tests  5 passed (5)
+ ✓ src/invoke/invoke-verifier-trap.test.ts (10 tests) 29ms
+      Tests  10 passed (10)
+ ✓ src/commands/zk-build.command.test.ts (13 tests) 27ms
+      Tests  13 passed (13)
+ ✓ src/commands/zk-invoke.command.test.ts (7 tests) 19ms
+      Tests  7 passed (7)

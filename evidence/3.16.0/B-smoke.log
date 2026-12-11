@@ -1,0 +1,1260 @@
+# fix/smoke-object-expect on 934efd0 (2026-12-11T10:25:14-03:00)
+# node v24.14.1, pnpm 9.15.4, stellar 28.1.0 (c0f4d0da891bbf214c08b8c5035ae6db80e9a3bd)
+ M packages/core/src/contracts/run-smoke.ts
+?? .changeset/smoke-expect-placeholders.md
+?? packages/core/src/contracts/run-smoke.test.ts
+
+=== pnpm check:obfuscation
+
+> caatinga@0.0.0 check:obfuscation <caatinga>
+> node scripts/check-no-obfuscation.mjs
+
+check-no-obfuscation: 713 file(s) clean
+=== exit check:obfuscation: 0
+
+=== pnpm lint
+
+> caatinga@0.0.0 lint <caatinga>
+> eslint .
+
+=== exit lint: 0
+
+=== pnpm format:check
+
+> caatinga@0.0.0 format:check <caatinga>
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+=== exit format:check: 0
+
+=== pnpm check:versions
+
+> caatinga@0.0.0 check:versions <caatinga>
+> bash scripts/check-version-alignment.sh
+
+
+Checking version alignment...
+
+  core:   3.16.0
+  client: 3.16.0
+  cli:    3.16.0
+  zk:     3.16.0
+
+
+All versions are aligned. ✔
+
+=== exit check:versions: 0
+
+=== pnpm typecheck
+
+> caatinga@0.0.0 typecheck <caatinga>
+> turbo typecheck
+
+
+   • turbo 2.11.14
+   • Packages in scope: @caatinga/cli, @caatinga/client, @caatinga/core, @caatinga/zk, counter-example, counter-web
+   • Running typecheck in 6 packages
+   • Remote caching disabled, using shared worktree cache
+
+@caatinga/core:typecheck: cache miss, executing 3a7a0b170daf12c9
+@caatinga/core:build: cache miss, executing f4b95e73c010159b
+@caatinga/core:build: 
+@caatinga/core:build: > @caatinga/core@3.16.0 build <caatinga>/packages/core
+@caatinga/core:build: > tsup
+@caatinga/core:build: 
+@caatinga/core:typecheck: 
+@caatinga/core:typecheck: > @caatinga/core@3.16.0 typecheck <caatinga>/packages/core
+@caatinga/core:typecheck: > tsc --noEmit
+@caatinga/core:typecheck: 
+@caatinga/core:build: CLI Building entry: src/browser.ts, src/index.ts, src/runtime/requirements.ts
+@caatinga/core:build: CLI Using tsconfig: tsconfig.json
+@caatinga/core:build: CLI tsup v8.5.1
+@caatinga/core:build: CLI Using tsup config: <caatinga>/packages/core/tsup.config.ts
+@caatinga/core:build: CLI Target: es2022
+@caatinga/core:build: CLI Cleaning output folder
+@caatinga/core:build: ESM Build start
+@caatinga/core:build: CJS Build start
+@caatinga/core:build: ESM dist/browser.js              7.22 KB
+@caatinga/core:build: ESM dist/runtime/requirements.js 337.00 B
+@caatinga/core:build: ESM dist/index.js                176.66 KB
+@caatinga/core:build: ESM ⚡️ Build success in 88ms
+@caatinga/core:build: CJS dist/browser.cjs              8.46 KB
+@caatinga/core:build: CJS dist/runtime/requirements.cjs 1.61 KB
+@caatinga/core:build: CJS dist/index.cjs                190.35 KB
+@caatinga/core:build: CJS ⚡️ Build success in 89ms
+@caatinga/core:build: DTS Build start
+@caatinga/core:build: DTS ⚡️ Build success in 2572ms
+@caatinga/core:build: DTS dist/runtime/requirements.d.ts  288.00 B
+@caatinga/core:build: DTS dist/index.d.ts                 53.45 KB
+@caatinga/core:build: DTS dist/browser.d.ts               216.00 B
+@caatinga/core:build: DTS dist/browser-FYbbGi1F.d.ts      17.07 KB
+@caatinga/core:build: DTS dist/runtime/requirements.d.cts 288.00 B
+@caatinga/core:build: DTS dist/index.d.cts                53.45 KB
+@caatinga/core:build: DTS dist/browser.d.cts              217.00 B
+@caatinga/core:build: DTS dist/browser-FYbbGi1F.d.cts     17.07 KB
+@caatinga/client:typecheck: cache miss, executing 99a5f4fbcae7cce0
+@caatinga/client:build: cache miss, executing 2b77997779b867e3
+@caatinga/zk:build: cache miss, executing 0b31dbbc267058f6
+@caatinga/zk:typecheck: cache miss, executing a391a02fc530adc2
+@caatinga/zk:typecheck: 
+@caatinga/zk:typecheck: > @caatinga/zk@3.16.0 typecheck <caatinga>/packages/zk
+@caatinga/zk:typecheck: > tsc --noEmit
+@caatinga/zk:typecheck: 
+@caatinga/client:typecheck: 
+@caatinga/client:typecheck: > @caatinga/client@3.16.0 typecheck <caatinga>/packages/client
+@caatinga/client:typecheck: > tsc --noEmit
+@caatinga/client:typecheck: 
+@caatinga/client:build: 
+@caatinga/client:build: > @caatinga/client@3.16.0 build <caatinga>/packages/client
+@caatinga/client:build: > tsup src/index.ts src/freighter.ts src/stellar-wallets-kit.ts src/react.ts src/vite.ts --format esm,cjs --dts
+@caatinga/client:build: 
+@caatinga/zk:build: 
+@caatinga/zk:build: > @caatinga/zk@3.16.0 build <caatinga>/packages/zk
+@caatinga/zk:build: > tsup
+@caatinga/zk:build: 
+@caatinga/client:build: CLI Building entry: src/freighter.ts, src/index.ts, src/react.ts, src/stellar-wallets-kit.ts, src/vite.ts
+@caatinga/client:build: CLI Using tsconfig: tsconfig.json
+@caatinga/client:build: CLI tsup v8.5.1
+@caatinga/client:build: CLI Target: es2022
+@caatinga/client:build: ESM Build start
+@caatinga/client:build: CJS Build start
+@caatinga/client:build: CJS dist/freighter.cjs           2.50 KB
+@caatinga/client:build: CJS dist/stellar-wallets-kit.cjs 4.48 KB
+@caatinga/client:build: CJS dist/vite.cjs                3.91 KB
+@caatinga/client:build: CJS dist/react.cjs               7.25 KB
+@caatinga/client:build: CJS dist/index.cjs               40.02 KB
+@caatinga/client:build: CJS ⚡️ Build success in 43ms
+@caatinga/client:build: ESM dist/index.js               33.98 KB
+@caatinga/client:build: ESM dist/freighter.js           1.37 KB
+@caatinga/client:build: ESM dist/react.js               1.87 KB
+@caatinga/client:build: ESM dist/chunk-HKAMQDUV.js      4.25 KB
+@caatinga/client:build: ESM dist/stellar-wallets-kit.js 3.14 KB
+@caatinga/client:build: ESM dist/vite.js                2.10 KB
+@caatinga/client:build: ESM ⚡️ Build success in 44ms
+@caatinga/zk:build: CLI Building entry: src/browser.ts, src/index.ts
+@caatinga/zk:build: CLI Using tsconfig: tsconfig.json
+@caatinga/zk:build: CLI tsup v8.5.1
+@caatinga/zk:build: CLI Using tsup config: <caatinga>/packages/zk/tsup.config.ts
+@caatinga/zk:build: CLI Target: es2022
+@caatinga/zk:build: CLI Cleaning output folder
+@caatinga/zk:build: ESM Build start
+@caatinga/zk:build: CJS Build start
+@caatinga/zk:build: ESM dist/browser.js            1.08 KB
+@caatinga/zk:build: ESM dist/index.js              60.47 KB
+@caatinga/zk:build: ESM dist/chunk-QZPVC2TM.js     2.92 KB
+@caatinga/zk:build: ESM dist/browser.js.map        2.28 KB
+@caatinga/zk:build: ESM dist/chunk-QZPVC2TM.js.map 7.62 KB
+@caatinga/zk:build: ESM dist/index.js.map          125.15 KB
+@caatinga/zk:build: ESM ⚡️ Build success in 55ms
+@caatinga/zk:build: CJS dist/browser.cjs     4.66 KB
+@caatinga/zk:build: CJS dist/index.cjs       68.85 KB
+@caatinga/zk:build: CJS dist/browser.cjs.map 10.32 KB
+@caatinga/zk:build: CJS dist/index.cjs.map   136.00 KB
+@caatinga/zk:build: CJS ⚡️ Build success in 56ms
+@caatinga/client:build: DTS Build start
+@caatinga/zk:build: DTS Build start
+@caatinga/zk:build: DTS ⚡️ Build success in 1987ms
+@caatinga/zk:build: DTS dist/browser.d.ts                            1.20 KB
+@caatinga/zk:build: DTS dist/index.d.ts                              17.07 KB
+@caatinga/zk:build: DTS dist/serialize-public-signals-DYGvcJlL.d.ts  1.46 KB
+@caatinga/zk:build: DTS dist/browser.d.cts                           1.21 KB
+@caatinga/zk:build: DTS dist/index.d.cts                             17.07 KB
+@caatinga/zk:build: DTS dist/serialize-public-signals-DYGvcJlL.d.cts 1.46 KB
+@caatinga/cli:typecheck: cache miss, executing 2281be96c31f03fc
+@caatinga/cli:typecheck: 
+@caatinga/cli:typecheck: > @caatinga/cli@3.16.0 typecheck <caatinga>/packages/cli
+@caatinga/cli:typecheck: > tsc --noEmit
+@caatinga/cli:typecheck: 
+@caatinga/client:build: DTS ⚡️ Build success in 2815ms
+@caatinga/client:build: DTS dist/freighter.d.ts                373.00 B
+@caatinga/client:build: DTS dist/index.d.ts                    5.75 KB
+@caatinga/client:build: DTS dist/react.d.ts                    1.57 KB
+@caatinga/client:build: DTS dist/stellar-wallets-kit.d.ts      2.53 KB
+@caatinga/client:build: DTS dist/vite.d.ts                     377.00 B
+@caatinga/client:build: DTS dist/wallet-session-yJwV5e23.d.ts  2.58 KB
+@caatinga/client:build: DTS dist/types-poMvv5Je.d.ts           5.34 KB
+@caatinga/client:build: DTS dist/freighter.d.cts               374.00 B
+@caatinga/client:build: DTS dist/index.d.cts                   5.75 KB
+@caatinga/client:build: DTS dist/react.d.cts                   1.57 KB
+@caatinga/client:build: DTS dist/stellar-wallets-kit.d.cts     2.53 KB
+@caatinga/client:build: DTS dist/vite.d.cts                    377.00 B
+@caatinga/client:build: DTS dist/wallet-session-DYx8gjbE.d.cts 2.58 KB
+@caatinga/client:build: DTS dist/types-poMvv5Je.d.cts          5.34 KB
+
+ Tasks:    7 successful, 7 total
+Cached:    0 cached, 7 total
+  Time:    9.267s 
+
+=== exit typecheck: 0
+
+=== pnpm docs:check
+
+> caatinga@0.0.0 docs:check <caatinga>
+> node scripts/docs-check.mjs
+
+=== exit docs:check: 0
+
+=== pnpm check:template-imports
+
+> caatinga@0.0.0 check:template-imports <caatinga>
+> node scripts/check-template-imports.mjs
+
+✓ template relative imports resolve
+=== exit check:template-imports: 0
+
+=== pnpm build
+
+> caatinga@0.0.0 build <caatinga>
+> turbo build
+
+
+   • turbo 2.11.14
+   • Packages in scope: @caatinga/cli, @caatinga/client, @caatinga/core, @caatinga/zk, counter-example, counter-web
+   • Running build in 6 packages
+   • Remote caching disabled, using shared worktree cache
+
+@caatinga/core:build: cache hit, replaying logs f4b95e73c010159b
+@caatinga/core:build: 
+@caatinga/core:build: > @caatinga/core@3.16.0 build <caatinga>/packages/core
+@caatinga/core:build: > tsup
+@caatinga/core:build: 
+@caatinga/core:build: CLI Building entry: src/browser.ts, src/index.ts, src/runtime/requirements.ts
+@caatinga/core:build: CLI Using tsconfig: tsconfig.json
+@caatinga/core:build: CLI tsup v8.5.1
+@caatinga/core:build: CLI Using tsup config: <caatinga>/packages/core/tsup.config.ts
+@caatinga/core:build: CLI Target: es2022
+@caatinga/core:build: CLI Cleaning output folder
+@caatinga/core:build: ESM Build start
+@caatinga/core:build: CJS Build start
+@caatinga/core:build: ESM dist/browser.js              7.22 KB
+@caatinga/core:build: ESM dist/runtime/requirements.js 337.00 B
+@caatinga/core:build: ESM dist/index.js                176.66 KB
+@caatinga/core:build: ESM ⚡️ Build success in 88ms
+@caatinga/core:build: CJS dist/browser.cjs              8.46 KB
+@caatinga/core:build: CJS dist/runtime/requirements.cjs 1.61 KB
+@caatinga/core:build: CJS dist/index.cjs                190.35 KB
+@caatinga/core:build: CJS ⚡️ Build success in 89ms
+@caatinga/core:build: DTS Build start
+@caatinga/core:build: DTS ⚡️ Build success in 2572ms
+@caatinga/core:build: DTS dist/runtime/requirements.d.ts  288.00 B
+@caatinga/core:build: DTS dist/index.d.ts                 53.45 KB
+@caatinga/core:build: DTS dist/browser.d.ts               216.00 B
+@caatinga/core:build: DTS dist/browser-FYbbGi1F.d.ts      17.07 KB
+@caatinga/core:build: DTS dist/runtime/requirements.d.cts 288.00 B
+@caatinga/core:build: DTS dist/index.d.cts                53.45 KB
+@caatinga/core:build: DTS dist/browser.d.cts              217.00 B
+@caatinga/core:build: DTS dist/browser-FYbbGi1F.d.cts     17.07 KB
+@caatinga/client:build: cache hit, replaying logs 2b77997779b867e3
+@caatinga/client:build: 
+@caatinga/client:build: > @caatinga/client@3.16.0 build <caatinga>/packages/client
+@caatinga/client:build: > tsup src/index.ts src/freighter.ts src/stellar-wallets-kit.ts src/react.ts src/vite.ts --format esm,cjs --dts
+@caatinga/client:build: 
+@caatinga/client:build: CLI Building entry: src/freighter.ts, src/index.ts, src/react.ts, src/stellar-wallets-kit.ts, src/vite.ts
+@caatinga/client:build: CLI Using tsconfig: tsconfig.json
+@caatinga/client:build: CLI tsup v8.5.1
+@caatinga/client:build: CLI Target: es2022
+@caatinga/client:build: ESM Build start
+@caatinga/client:build: CJS Build start
+@caatinga/client:build: CJS dist/freighter.cjs           2.50 KB
+@caatinga/client:build: CJS dist/stellar-wallets-kit.cjs 4.48 KB
+@caatinga/client:build: CJS dist/vite.cjs                3.91 KB
+@caatinga/client:build: CJS dist/react.cjs               7.25 KB
+@caatinga/client:build: CJS dist/index.cjs               40.02 KB
+@caatinga/client:build: CJS ⚡️ Build success in 43ms
+@caatinga/client:build: ESM dist/index.js               33.98 KB
+@caatinga/client:build: ESM dist/freighter.js           1.37 KB
+@caatinga/client:build: ESM dist/react.js               1.87 KB
+@caatinga/client:build: ESM dist/chunk-HKAMQDUV.js      4.25 KB
+@caatinga/client:build: ESM dist/stellar-wallets-kit.js 3.14 KB
+@caatinga/client:build: ESM dist/vite.js                2.10 KB
+@caatinga/client:build: ESM ⚡️ Build success in 44ms
+@caatinga/client:build: DTS Build start
+@caatinga/client:build: DTS ⚡️ Build success in 2815ms
+@caatinga/client:build: DTS dist/freighter.d.ts                373.00 B
+@caatinga/client:build: DTS dist/index.d.ts                    5.75 KB
+@caatinga/client:build: DTS dist/react.d.ts                    1.57 KB
+@caatinga/client:build: DTS dist/stellar-wallets-kit.d.ts      2.53 KB
+@caatinga/client:build: DTS dist/vite.d.ts                     377.00 B
+@caatinga/client:build: DTS dist/wallet-session-yJwV5e23.d.ts  2.58 KB
+@caatinga/client:build: DTS dist/types-poMvv5Je.d.ts           5.34 KB
+@caatinga/client:build: DTS dist/freighter.d.cts               374.00 B
+@caatinga/client:build: DTS dist/index.d.cts                   5.75 KB
+@caatinga/client:build: DTS dist/react.d.cts                   1.57 KB
+@caatinga/client:build: DTS dist/stellar-wallets-kit.d.cts     2.53 KB
+@caatinga/client:build: DTS dist/vite.d.cts                    377.00 B
+@caatinga/client:build: DTS dist/wallet-session-DYx8gjbE.d.cts 2.58 KB
+@caatinga/client:build: DTS dist/types-poMvv5Je.d.cts          5.34 KB
+@caatinga/zk:build: cache hit, replaying logs 0b31dbbc267058f6
+@caatinga/zk:build: 
+@caatinga/zk:build: > @caatinga/zk@3.16.0 build <caatinga>/packages/zk
+@caatinga/zk:build: > tsup
+@caatinga/zk:build: 
+@caatinga/zk:build: CLI Building entry: src/browser.ts, src/index.ts
+@caatinga/zk:build: CLI Using tsconfig: tsconfig.json
+@caatinga/zk:build: CLI tsup v8.5.1
+@caatinga/zk:build: CLI Using tsup config: <caatinga>/packages/zk/tsup.config.ts
+@caatinga/zk:build: CLI Target: es2022
+@caatinga/zk:build: CLI Cleaning output folder
+@caatinga/zk:build: ESM Build start
+@caatinga/zk:build: CJS Build start
+@caatinga/zk:build: ESM dist/browser.js            1.08 KB
+@caatinga/zk:build: ESM dist/index.js              60.47 KB
+@caatinga/zk:build: ESM dist/chunk-QZPVC2TM.js     2.92 KB
+@caatinga/zk:build: ESM dist/browser.js.map        2.28 KB
+@caatinga/zk:build: ESM dist/chunk-QZPVC2TM.js.map 7.62 KB
+@caatinga/zk:build: ESM dist/index.js.map          125.15 KB
+@caatinga/zk:build: ESM ⚡️ Build success in 55ms
+@caatinga/zk:build: CJS dist/browser.cjs     4.66 KB
+@caatinga/zk:build: CJS dist/index.cjs       68.85 KB
+@caatinga/zk:build: CJS dist/browser.cjs.map 10.32 KB
+@caatinga/zk:build: CJS dist/index.cjs.map   136.00 KB
+@caatinga/zk:build: CJS ⚡️ Build success in 56ms
+@caatinga/zk:build: DTS Build start
+@caatinga/zk:build: DTS ⚡️ Build success in 1987ms
+@caatinga/zk:build: DTS dist/browser.d.ts                            1.20 KB
+@caatinga/zk:build: DTS dist/index.d.ts                              17.07 KB
+@caatinga/zk:build: DTS dist/serialize-public-signals-DYGvcJlL.d.ts  1.46 KB
+@caatinga/zk:build: DTS dist/browser.d.cts                           1.21 KB
+@caatinga/zk:build: DTS dist/index.d.cts                             17.07 KB
+@caatinga/zk:build: DTS dist/serialize-public-signals-DYGvcJlL.d.cts 1.46 KB
+counter-web:build: cache miss, executing ed1e59b19b1e4d95
+@caatinga/cli:build: cache miss, executing 46ff2430767c8f1a
+counter-web:build: 
+counter-web:build: > counter-web@0.0.37 build <caatinga>/examples/counter-web
+counter-web:build: > tsc && vite build
+counter-web:build: 
+@caatinga/cli:build: 
+@caatinga/cli:build: > @caatinga/cli@3.16.0 build <caatinga>/packages/cli
+@caatinga/cli:build: > tsup src/index.ts --format esm --dts --clean && rm -rf ./templates && mkdir ./templates && (cd ../templates && tar --exclude=node_modules --exclude=dist --exclude=target --exclude=test_snapshots -cf - .) | (cd ./templates && tar -xf -)
+@caatinga/cli:build: 
+@caatinga/cli:build: CLI Building entry: src/index.ts
+@caatinga/cli:build: CLI Using tsconfig: tsconfig.json
+@caatinga/cli:build: CLI tsup v8.5.1
+@caatinga/cli:build: CLI Target: es2022
+@caatinga/cli:build: CLI Cleaning output folder
+@caatinga/cli:build: ESM Build start
+@caatinga/cli:build: ESM dist/index.js 133.64 KB
+@caatinga/cli:build: ESM ⚡️ Build success in 49ms
+@caatinga/cli:build: DTS Build start
+counter-web:build: vite v6.4.6 building for production...
+counter-web:build: transforming...
+@caatinga/cli:build: DTS ⚡️ Build success in 1137ms
+@caatinga/cli:build: DTS dist/index.d.ts 20.00 B
+counter-web:build: ../../node_modules/.pnpm/ox@0.9.3_typescript@5.9.3_zod@4.6.7/node_modules/ox/_esm/core/Base64.js (6:27): A comment
+counter-web:build: 
+counter-web:build: "/*#__PURE__*/"
+counter-web:build: 
+counter-web:build: in "../../node_modules/.pnpm/ox@0.9.3_typescript@5.9.3_zod@4.6.7/node_modules/ox/_esm/core/Base64.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+counter-web:build: ✓ 2368 modules transformed.
+counter-web:build: rendering chunks...
+counter-web:build: computing gzip size...
+counter-web:build: dist/index.html                                   0.41 kB │ gzip:   0.27 kB
+counter-web:build: dist/assets/index-vxzVF9rS.css                    1.30 kB │ gzip:   0.67 kB
+counter-web:build: dist/assets/PhCaretLeft-_aiyH7n1.js               1.88 kB │ gzip:   0.92 kB
+counter-web:build: dist/assets/PhCaretDown-78IuKU3V.js               1.94 kB │ gzip:   0.95 kB
+counter-web:build: dist/assets/PhCaretRight-8zJQEuDX.js              1.96 kB │ gzip:   0.94 kB
+counter-web:build: dist/assets/PhCaretUp-CiCxKWwN.js                 2.02 kB │ gzip:   0.94 kB
+counter-web:build: dist/assets/PhArrowUpRight-BpJjRRRh.js            2.06 kB │ gzip:   1.02 kB
+counter-web:build: dist/assets/PhArrowDown-C4hT9BVu.js               2.10 kB │ gzip:   1.01 kB
+counter-web:build: dist/assets/PhArrowRight-Cp5ZME0F.js              2.11 kB │ gzip:   1.01 kB
+counter-web:build: dist/assets/PhPlus-BMjcHjsT.js                    2.11 kB │ gzip:   0.97 kB
+counter-web:build: dist/assets/PhCheck-CcADx8br.js                   2.11 kB │ gzip:   0.98 kB
+counter-web:build: dist/assets/PhArrowLeft-Way4Cu-r.js               2.12 kB │ gzip:   1.00 kB
+counter-web:build: dist/assets/PhArrowUp-Dph6j8rm.js                 2.17 kB │ gzip:   1.01 kB
+counter-web:build: dist/assets/PhMagnifyingGlass-Mygfryvz.js         2.21 kB │ gzip:   1.07 kB
+counter-web:build: dist/assets/PhBrowser-dUu2TrC1.js                 2.22 kB │ gzip:   0.97 kB
+counter-web:build: dist/assets/PhDotsThree-BMXCQl-0.js               2.25 kB │ gzip:   0.94 kB
+counter-web:build: dist/assets/PhFunnelSimple-Ba7BbWTp.js            2.36 kB │ gzip:   1.00 kB
+counter-web:build: dist/assets/PhCopy-C-PDgSlZ.js                    2.36 kB │ gzip:   1.01 kB
+counter-web:build: dist/assets/PhClock-UItiXeJq.js                   2.37 kB │ gzip:   1.03 kB
+counter-web:build: dist/assets/PhWarningCircle-BqjT745H.js           2.43 kB │ gzip:   1.05 kB
+counter-web:build: dist/assets/PhX-s-SmVExa.js                       2.50 kB │ gzip:   1.06 kB
+counter-web:build: dist/assets/PhDeviceMobile-BdsPaATg.js            2.57 kB │ gzip:   1.07 kB
+counter-web:build: dist/assets/PhArrowClockwise-CJPxQhr_.js          2.59 kB │ gzip:   1.19 kB
+counter-web:build: dist/assets/PhUser-CAgZSpGe.js                    2.68 kB │ gzip:   1.26 kB
+counter-web:build: dist/assets/PhEnvelope-yUsis6yU.js                2.68 kB │ gzip:   1.18 kB
+counter-web:build: dist/assets/PhCircleHalf-BYzSzd2h.js              2.71 kB │ gzip:   1.21 kB
+counter-web:build: dist/assets/PhSignOut-C5YOWlPT.js                 2.77 kB │ gzip:   1.16 kB
+counter-web:build: dist/assets/PhInfo-Cr4DhVUE.js                    2.78 kB │ gzip:   1.21 kB
+counter-web:build: dist/assets/PhPower-CGffGmdb.js                   2.78 kB │ gzip:   1.28 kB
+counter-web:build: dist/assets/PhDesktop-BBIPrYLl.js                 2.79 kB │ gzip:   1.12 kB
+counter-web:build: dist/assets/PhArrowsLeftRight-CuLpbKRk.js         2.80 kB │ gzip:   1.18 kB
+counter-web:build: dist/assets/PhArrowCircleDown-B305t-Sh.js         2.81 kB │ gzip:   1.18 kB
+counter-web:build: dist/assets/PhWallet-w25D16It.js                  2.83 kB │ gzip:   1.18 kB
+counter-web:build: dist/assets/PhQuestionMark-BP9EMB6h.js            2.84 kB │ gzip:   1.30 kB
+counter-web:build: dist/assets/PhArrowSquareOut-NnrK69c5.js          2.93 kB │ gzip:   1.25 kB
+counter-web:build: dist/assets/PhArrowsDownUp-BjBI4ckC.js            2.93 kB │ gzip:   1.18 kB
+counter-web:build: dist/assets/PhCreditCard-CWRaUT6F.js              2.93 kB │ gzip:   1.16 kB
+counter-web:build: dist/assets/PhBank-Dchr4XQJ.js                    2.94 kB │ gzip:   1.25 kB
+counter-web:build: dist/assets/PhVault-l2PHF38a.js                   2.97 kB │ gzip:   1.20 kB
+counter-web:build: dist/assets/PhCompass-CUy3uA7t.js                 2.98 kB │ gzip:   1.28 kB
+counter-web:build: dist/assets/PhPaperPlaneRight-BeuCA660.js         3.10 kB │ gzip:   1.42 kB
+counter-web:build: dist/assets/PhTrash-Biq6rmmL.js                   3.12 kB │ gzip:   1.19 kB
+counter-web:build: dist/assets/PhCurrencyDollar-Cqla3AXT.js          3.24 kB │ gzip:   1.33 kB
+counter-web:build: dist/assets/PhQuestion-M09j2U0T.js                3.32 kB │ gzip:   1.45 kB
+counter-web:build: dist/assets/PhImage-BAJ_erz6.js                   3.44 kB │ gzip:   1.45 kB
+counter-web:build: dist/assets/PhArrowsClockwise-CFUT8X7R.js         3.87 kB │ gzip:   1.59 kB
+counter-web:build: dist/assets/PhWarning-DPEydIPw.js                 3.91 kB │ gzip:   1.49 kB
+counter-web:build: dist/assets/PhIdentificationCard-Czjmq9Z3.js      4.22 kB │ gzip:   1.65 kB
+counter-web:build: dist/assets/PhSpinner-BXooDYzU.js                 4.45 kB │ gzip:   1.65 kB
+counter-web:build: dist/assets/PhLightbulb-BX_7duTr.js               4.92 kB │ gzip:   1.86 kB
+counter-web:build: dist/assets/PhQrCode-DRwRzXCH.js                  4.92 kB │ gzip:   1.47 kB
+counter-web:build: dist/assets/PhPuzzlePiece-wm_GpVSi.js             5.37 kB │ gzip:   1.96 kB
+counter-web:build: dist/assets/PhGlobe-DgLxBk5U.js                   5.72 kB │ gzip:   1.92 kB
+counter-web:build: dist/assets/features-DBO_VSO6.js                  5.92 kB │ gzip:   2.34 kB
+counter-web:build: dist/assets/PhSealCheck-BfG80yKn.js              12.10 kB │ gzip:   4.02 kB
+counter-web:build: dist/assets/property-C9JG5tag.js                 17.92 kB │ gzip:   6.53 kB
+counter-web:build: dist/assets/index-Bgmy24xg.js                    98.56 kB │ gzip:  27.19 kB
+counter-web:build: dist/assets/basic-B-rzMYot.js                   109.63 kB │ gzip:  29.13 kB
+counter-web:build: dist/assets/w3m-modal-CdCiGPZa.js               169.12 kB │ gzip:  35.62 kB
+counter-web:build: dist/assets/_esm-F-LTGOFm.js                    194.82 kB │ gzip:  58.24 kB
+counter-web:build: dist/assets/index-DP81NPdy.js                 1,505.99 kB │ gzip: 454.40 kB
+counter-web:build: 
+counter-web:build: (!) Some chunks are larger than 500 kB after minification. Consider:
+counter-web:build: - Using dynamic import() to code-split the application
+counter-web:build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+counter-web:build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+counter-web:build: ✓ built in 4.02s
+
+ Tasks:    5 successful, 5 total
+Cached:    3 cached, 5 total
+  Time:    5.937s 
+
+=== exit build: 0
+
+=== pnpm test
+
+> caatinga@0.0.0 test <caatinga>
+> turbo test
+
+
+   • turbo 2.11.14
+   • Packages in scope: @caatinga/cli, @caatinga/client, @caatinga/core, @caatinga/zk, counter-example, counter-web
+   • Running test in 6 packages
+   • Remote caching disabled, using shared worktree cache
+
+@caatinga/core:build: cache hit, replaying logs f4b95e73c010159b
+@caatinga/core:build: 
+@caatinga/core:build: > @caatinga/core@3.16.0 build <caatinga>/packages/core
+@caatinga/core:build: > tsup
+@caatinga/core:build: 
+@caatinga/core:build: CLI Building entry: src/browser.ts, src/index.ts, src/runtime/requirements.ts
+@caatinga/core:build: CLI Using tsconfig: tsconfig.json
+@caatinga/core:build: CLI tsup v8.5.1
+@caatinga/core:build: CLI Using tsup config: <caatinga>/packages/core/tsup.config.ts
+@caatinga/core:build: CLI Target: es2022
+@caatinga/core:build: CLI Cleaning output folder
+@caatinga/core:build: ESM Build start
+@caatinga/core:build: CJS Build start
+@caatinga/core:build: ESM dist/browser.js              7.22 KB
+@caatinga/core:build: ESM dist/runtime/requirements.js 337.00 B
+@caatinga/core:build: ESM dist/index.js                176.66 KB
+@caatinga/core:build: ESM ⚡️ Build success in 88ms
+@caatinga/core:build: CJS dist/browser.cjs              8.46 KB
+@caatinga/core:build: CJS dist/runtime/requirements.cjs 1.61 KB
+@caatinga/core:build: CJS dist/index.cjs                190.35 KB
+@caatinga/core:build: CJS ⚡️ Build success in 89ms
+@caatinga/core:build: DTS Build start
+@caatinga/core:build: DTS ⚡️ Build success in 2572ms
+@caatinga/core:build: DTS dist/runtime/requirements.d.ts  288.00 B
+@caatinga/core:build: DTS dist/index.d.ts                 53.45 KB
+@caatinga/core:build: DTS dist/browser.d.ts               216.00 B
+@caatinga/core:build: DTS dist/browser-FYbbGi1F.d.ts      17.07 KB
+@caatinga/core:build: DTS dist/runtime/requirements.d.cts 288.00 B
+@caatinga/core:build: DTS dist/index.d.cts                53.45 KB
+@caatinga/core:build: DTS dist/browser.d.cts              217.00 B
+@caatinga/core:build: DTS dist/browser-FYbbGi1F.d.cts     17.07 KB
+@caatinga/core:test: cache miss, executing da3ac25934736c1c
+@caatinga/client:build: cache hit, replaying logs 2b77997779b867e3
+@caatinga/client:build: 
+@caatinga/client:build: > @caatinga/client@3.16.0 build <caatinga>/packages/client
+@caatinga/client:build: > tsup src/index.ts src/freighter.ts src/stellar-wallets-kit.ts src/react.ts src/vite.ts --format esm,cjs --dts
+@caatinga/client:build: 
+@caatinga/client:build: CLI Building entry: src/freighter.ts, src/index.ts, src/react.ts, src/stellar-wallets-kit.ts, src/vite.ts
+@caatinga/client:build: CLI Using tsconfig: tsconfig.json
+@caatinga/client:build: CLI tsup v8.5.1
+@caatinga/client:build: CLI Target: es2022
+@caatinga/client:build: ESM Build start
+@caatinga/client:build: CJS Build start
+@caatinga/client:build: CJS dist/freighter.cjs           2.50 KB
+@caatinga/client:build: CJS dist/stellar-wallets-kit.cjs 4.48 KB
+@caatinga/client:build: CJS dist/vite.cjs                3.91 KB
+@caatinga/client:build: CJS dist/react.cjs               7.25 KB
+@caatinga/client:build: CJS dist/index.cjs               40.02 KB
+@caatinga/client:build: CJS ⚡️ Build success in 43ms
+@caatinga/client:build: ESM dist/index.js               33.98 KB
+@caatinga/client:build: ESM dist/freighter.js           1.37 KB
+@caatinga/client:build: ESM dist/react.js               1.87 KB
+@caatinga/client:build: ESM dist/chunk-HKAMQDUV.js      4.25 KB
+@caatinga/client:build: ESM dist/stellar-wallets-kit.js 3.14 KB
+@caatinga/client:build: ESM dist/vite.js                2.10 KB
+@caatinga/client:build: ESM ⚡️ Build success in 44ms
+@caatinga/client:build: DTS Build start
+@caatinga/client:build: DTS ⚡️ Build success in 2815ms
+@caatinga/client:build: DTS dist/freighter.d.ts                373.00 B
+@caatinga/client:build: DTS dist/index.d.ts                    5.75 KB
+@caatinga/client:build: DTS dist/react.d.ts                    1.57 KB
+@caatinga/client:build: DTS dist/stellar-wallets-kit.d.ts      2.53 KB
+@caatinga/client:build: DTS dist/vite.d.ts                     377.00 B
+@caatinga/client:build: DTS dist/wallet-session-yJwV5e23.d.ts  2.58 KB
+@caatinga/client:build: DTS dist/types-poMvv5Je.d.ts           5.34 KB
+@caatinga/client:build: DTS dist/freighter.d.cts               374.00 B
+@caatinga/client:build: DTS dist/index.d.cts                   5.75 KB
+@caatinga/client:build: DTS dist/react.d.cts                   1.57 KB
+@caatinga/client:build: DTS dist/stellar-wallets-kit.d.cts     2.53 KB
+@caatinga/client:build: DTS dist/vite.d.cts                    377.00 B
+@caatinga/client:build: DTS dist/wallet-session-DYx8gjbE.d.cts 2.58 KB
+@caatinga/client:build: DTS dist/types-poMvv5Je.d.cts          5.34 KB
+@caatinga/client:test: cache miss, executing 39ba1cba1613700e
+@caatinga/zk:build: cache hit, replaying logs 0b31dbbc267058f6
+@caatinga/zk:build: 
+@caatinga/zk:build: > @caatinga/zk@3.16.0 build <caatinga>/packages/zk
+@caatinga/zk:build: > tsup
+@caatinga/zk:build: 
+@caatinga/zk:build: CLI Building entry: src/browser.ts, src/index.ts
+@caatinga/zk:build: CLI Using tsconfig: tsconfig.json
+@caatinga/zk:build: CLI tsup v8.5.1
+@caatinga/zk:build: CLI Using tsup config: <caatinga>/packages/zk/tsup.config.ts
+@caatinga/zk:build: CLI Target: es2022
+@caatinga/zk:build: CLI Cleaning output folder
+@caatinga/zk:build: ESM Build start
+@caatinga/zk:build: CJS Build start
+@caatinga/zk:build: ESM dist/browser.js            1.08 KB
+@caatinga/zk:build: ESM dist/index.js              60.47 KB
+@caatinga/zk:build: ESM dist/chunk-QZPVC2TM.js     2.92 KB
+@caatinga/zk:build: ESM dist/browser.js.map        2.28 KB
+@caatinga/zk:build: ESM dist/chunk-QZPVC2TM.js.map 7.62 KB
+@caatinga/zk:build: ESM dist/index.js.map          125.15 KB
+@caatinga/zk:build: ESM ⚡️ Build success in 55ms
+@caatinga/zk:build: CJS dist/browser.cjs     4.66 KB
+@caatinga/zk:build: CJS dist/index.cjs       68.85 KB
+@caatinga/zk:build: CJS dist/browser.cjs.map 10.32 KB
+@caatinga/zk:build: CJS dist/index.cjs.map   136.00 KB
+@caatinga/zk:build: CJS ⚡️ Build success in 56ms
+@caatinga/zk:build: DTS Build start
+@caatinga/zk:build: DTS ⚡️ Build success in 1987ms
+@caatinga/zk:build: DTS dist/browser.d.ts                            1.20 KB
+@caatinga/zk:build: DTS dist/index.d.ts                              17.07 KB
+@caatinga/zk:build: DTS dist/serialize-public-signals-DYGvcJlL.d.ts  1.46 KB
+@caatinga/zk:build: DTS dist/browser.d.cts                           1.21 KB
+@caatinga/zk:build: DTS dist/index.d.cts                             17.07 KB
+@caatinga/zk:build: DTS dist/serialize-public-signals-DYGvcJlL.d.cts 1.46 KB
+@caatinga/zk:test: cache miss, executing 2a976159b21c2c45
+@caatinga/cli:test: cache miss, executing 1e35b9688e843e6d
+@caatinga/client:test: 
+@caatinga/client:test: > @caatinga/client@3.16.0 test <caatinga>/packages/client
+@caatinga/client:test: > vitest run --pool=threads
+@caatinga/client:test: 
+@caatinga/zk:test: 
+@caatinga/zk:test: > @caatinga/zk@3.16.0 test <caatinga>/packages/zk
+@caatinga/zk:test: > vitest run --pool=threads
+@caatinga/zk:test: 
+@caatinga/core:test: 
+@caatinga/core:test: > @caatinga/core@3.16.0 test <caatinga>/packages/core
+@caatinga/core:test: > vitest run --pool=threads
+@caatinga/core:test: 
+@caatinga/cli:test: 
+@caatinga/cli:test: > @caatinga/cli@3.16.0 test <caatinga>/packages/cli
+@caatinga/cli:test: > vitest run --pool=threads
+@caatinga/cli:test: 
+@caatinga/zk:test: 
+@caatinga/zk:test:  RUN  v2.1.9 <caatinga>/packages/zk
+@caatinga/zk:test: 
+@caatinga/client:test: 
+@caatinga/client:test:  RUN  v2.1.9 <caatinga>/packages/client
+@caatinga/client:test: 
+@caatinga/core:test: 
+@caatinga/core:test:  RUN  v2.1.9 <caatinga>/packages/core
+@caatinga/core:test: 
+@caatinga/cli:test: 
+@caatinga/cli:test:  RUN  v2.1.9 <caatinga>/packages/cli
+@caatinga/cli:test: 
+@caatinga/client:test:  ✓ src/adapters/stellar-wallets-kit.test.ts (14 tests) 27ms
+@caatinga/client:test:  ✓ src/client/invoke-args.test.ts (15 tests) 11ms
+@caatinga/client:test:  ✓ src/artifacts/resolve-contract-id.test.ts (6 tests) 25ms
+@caatinga/client:test:  ✓ src/bindings/default-binding-adapter.test.ts (7 tests) 39ms
+@caatinga/client:test:  ✓ src/client/transaction-simulate.test.ts (8 tests) 25ms
+@caatinga/client:test:  ✓ src/adapters/freighter.test.ts (7 tests) 13ms
+@caatinga/client:test:  ✓ src/errors/simulation-error.test.ts (18 tests) 50ms
+@caatinga/zk:test:  ↓ src/build/embedded-vk-equivalence.test.ts (3 tests | 3 skipped)
+@caatinga/client:test:  ✓ src/client/transaction-submit.test.ts (12 tests) 45ms
+@caatinga/client:test:  ✓ src/wallet/wallet-session.test.ts (13 tests) 103ms
+@caatinga/client:test:  ✓ src/client/create-caatinga-client.test.ts (10 tests) 108ms
+@caatinga/zk:test:  ✓ src/status/zk-status.test.ts (12 tests) 282ms
+@caatinga/zk:test:  ✓ src/install/lazy-install-zk-tools.test.ts (17 tests) 753ms
+@caatinga/core:test:  ✓ src/errors/error-surface.test.ts (7 tests) 171ms
+@caatinga/core:test:  ✓ src/stellar-cli/recover-deploy-contract-id.test.ts (18 tests) 65ms
+@caatinga/core:test:  ✓ src/contracts/build-contract.test.ts (8 tests) 115ms
+@caatinga/core:test:  ✓ src/bindings/patch-generated-binding-package.test.ts (16 tests) 341ms
+@caatinga/zk:test:  ✓ src/ceremony/ceremony-guards.test.ts (7 tests) 113ms
+@caatinga/client:test:  ✓ src/vite/wallet-stubs.test.ts (6 tests) 26ms
+@caatinga/zk:test:  ↓ src/ceremony/verify-ceremony.test.ts (3 tests | 3 skipped)
+@caatinga/zk:test:  ✓ src/install/verify-checksum.test.ts (7 tests) 156ms
+@caatinga/client:test:  ✓ src/xdr/build-xdr.test.ts (3 tests) 18ms
+@caatinga/client:test:  ✓ src/client/read-call-error.test.ts (2 tests) 34ms
+@caatinga/zk:test:  ✓ src/serialization/read-vk-public-signals.test.ts (8 tests) 97ms
+@caatinga/zk:test:  ✓ src/build/build-circuit.test.ts (4 tests) 176ms
+@caatinga/zk:test:  ✓ src/ceremony/verify-ceremony-errors.test.ts (3 tests) 225ms
+@caatinga/client:test:  ✓ src/client/caatinga-contract-client.test.ts (52 tests) 281ms
+@caatinga/zk:test:  ✓ src/invoke/invoke-verifier-trap.test.ts (9 tests) 343ms
+@caatinga/core:test:  ✓ src/contracts/generate-bindings.test.ts (6 tests) 219ms
+@caatinga/zk:test:  ✓ src/prove/input-errors.test.ts (6 tests) 53ms
+@caatinga/cli:test:  ✓ src/commands/doctor-cli-version.test.ts (17 tests) 130ms
+@caatinga/cli:test: stdout | src/commands/doctor-cli-version.test.ts > reportCliVersionChannel registry lookup > should_query_npm_for_the_cli_dist_tags_json
+@caatinga/cli:test: 
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/doctor-cli-version.test.ts > reportCliVersionChannel registry lookup > should_query_npm_for_the_cli_dist_tags_json
+@caatinga/cli:test: ⚠ Running @caatinga/cli 3.9.1 (published under the 'next' npm tag), which is ahead of the 'latest' npm tag (3.8.0) — this may be a pre-release build.
+@caatinga/cli:test: 
+@caatinga/zk:test:  ✓ src/serialization/serialize-proof.test.ts (5 tests) 67ms
+@caatinga/core:test:  ✓ src/contracts/deploy-contract-graph.test.ts (8 tests) 131ms
+@caatinga/core:test:  ✓ src/contracts/invoke-contract.test.ts (9 tests) 330ms
+@caatinga/client:test:  ✓ src/client/read-source.test.ts (4 tests) 50ms
+@caatinga/core:test:  ✓ src/templates/create-project-from-template.test.ts (18 tests) 772ms
+@caatinga/zk:test:  ✓ src/ceremony/ceremony-integrity.test.ts (15 tests) 1185ms
+@caatinga/zk:test:  ✓ src/ceremony/import-ceremony.test.ts (16 tests) 1089ms
+@caatinga/core:test:  ✓ src/networks/protocol-version.test.ts (20 tests) 157ms
+@caatinga/client:test:  ✓ src/constants.test.ts (2 tests) 44ms
+@caatinga/zk:test:  ✓ src/serialization/serialize-vk.test.ts (4 tests) 35ms
+@caatinga/zk:test:  ✓ src/invoke/invoke-verifier.test.ts (3 tests) 66ms
+@caatinga/core:test:  ✓ src/stellar-cli/check-stellar-cli-version.test.ts (18 tests) 2011ms
+@caatinga/core:test:    ✓ checkStellarCliVersion > returns a supported report for the last-tested version 326ms
+@caatinga/core:test:    ✓ checkStellarCliVersion memoization > runs stellar --version only once and returns the cached report on subsequent calls 313ms
+@caatinga/zk:test:  ✓ src/install/download-with-progress.test.ts (2 tests) 72ms
+@caatinga/core:test:  ✓ src/contracts/deploy-contract.test.ts (16 tests) 1080ms
+@caatinga/core:test:  ✓ src/contracts/run-post-deploy.test.ts (22 tests) 940ms
+@caatinga/core:test:  ✓ src/config/config.schema.test.ts (19 tests) 81ms
+@caatinga/zk:test:  ✓ src/browser.test.ts (2 tests) 35ms
+@caatinga/cli:test: stdout | src/commands/wire.command.test.ts > wire command > delegates to runPostDeployHooks
+@caatinga/cli:test: ℹ Network: testnet (config)
+@caatinga/cli:test: ✔ Wire complete
+@caatinga/cli:test: ℹ   coin.set_minter
+@caatinga/cli:test: 
+@caatinga/cli:test:  ✓ src/commands/wire.command.test.ts (9 tests) 70ms
+@caatinga/cli:test: stdout | src/commands/doctor.command.test.ts > doctor command > should_remain_ready_when_default_network_has_partial_deploy_without_explicit_network_flag
+@caatinga/cli:test: ℹ Caatinga Doctor
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ ✓ Node.js
+@caatinga/cli:test: ℹ ✓ Stellar CLI
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Network: testnet (config)
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Deploy coverage (testnet):
+@caatinga/cli:test: ℹ ✗ app
+@caatinga/cli:test: ℹ   Run: npx ctg deploy app --network testnet --source <identity>
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Advisory: not all configured contracts are deployed on testnet (app).
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Version matrix (minimum):
+@caatinga/cli:test: ℹ   Stellar CLI: >= 23 (28 recommended)
+@caatinga/cli:test: ℹ   @stellar/stellar-sdk: >= 13
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/doctor.command.test.ts > doctor command > should_remain_ready_when_default_network_has_partial_deploy_without_explicit_network_flag
+@caatinga/cli:test: ℹ   soroban-sdk (from contract Cargo.toml):
+@caatinga/cli:test: ℹ     app: (not found in contracts/app/Cargo.toml)
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Status: ready
+@caatinga/cli:test: ℹ Production checklist: docs/production-readiness.md
+@caatinga/cli:test: ℹ Known networks: testnet, mainnet
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/doctor.command.test.ts > doctor command > should_use_explicit_network_flag_when_provided
+@caatinga/cli:test: ℹ Caatinga Doctor
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ ✓ Node.js
+@caatinga/cli:test: ℹ ✓ Stellar CLI
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Network: testnet (flag)
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Deploy coverage (testnet):
+@caatinga/cli:test: ℹ ✓ app — CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Version matrix (minimum):
+@caatinga/cli:test: ℹ   Stellar CLI: >= 23 (28 recommended)
+@caatinga/cli:test: ℹ   @stellar/stellar-sdk: >= 13
+@caatinga/cli:test: ℹ   soroban-sdk (from contract Cargo.toml):
+@caatinga/cli:test: ℹ     app: (not found in contracts/app/Cargo.toml)
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Status: ready
+@caatinga/cli:test: ℹ Production checklist: docs/production-readiness.md
+@caatinga/cli:test: ℹ Known networks: testnet, mainnet
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/doctor.command.test.ts > doctor command > should_not_run_deploy_coverage_when_diagnostics_fail
+@caatinga/cli:test: ℹ Caatinga Doctor
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ ✗ caatinga.config.ts not found
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Fix:
+@caatinga/cli:test: ℹ Run npx ctg init.
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Status: blocked
+@caatinga/cli:test: ℹ Production checklist: docs/production-readiness.md
+@caatinga/cli:test: ℹ Known networks: testnet, mainnet
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/doctor.command.test.ts > doctor command > should_report_the_cli_release_channel_without_blocking_readiness
+@caatinga/cli:test: ℹ Caatinga Doctor
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ ✓ Node.js
+@caatinga/cli:test: ℹ ✓ Stellar CLI
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Network: testnet (config)
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Deploy coverage (testnet):
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Version matrix (minimum):
+@caatinga/cli:test: ℹ   Stellar CLI: >= 23 (28 recommended)
+@caatinga/cli:test: ℹ   @stellar/stellar-sdk: >= 13
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/doctor.command.test.ts > doctor command > should_report_the_cli_release_channel_without_blocking_readiness
+@caatinga/cli:test: ℹ   soroban-sdk (from contract Cargo.toml):
+@caatinga/cli:test: ℹ     app: (not found in contracts/app/Cargo.toml)
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Status: ready
+@caatinga/cli:test: ℹ Production checklist: docs/production-readiness.md
+@caatinga/cli:test: ℹ Known networks: testnet, mainnet
+@caatinga/cli:test: 
+@caatinga/core:test:  ✓ src/frontend/sync-frontend-env.test.ts (6 tests) 176ms
+@caatinga/cli:test: stdout | src/commands/doctor.command.test.ts > doctor command > should_warn_without_blocking_when_the_network_is_below_the_zk_protocol_floor
+@caatinga/cli:test: ℹ Caatinga Doctor
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ ✓ Node.js
+@caatinga/cli:test: ℹ ✓ Stellar CLI
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Network: testnet (config)
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Deploy coverage (testnet):
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Version matrix (minimum):
+@caatinga/cli:test: ℹ   Stellar CLI: >= 23 (28 recommended)
+@caatinga/cli:test: ℹ   @stellar/stellar-sdk: >= 13
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/doctor.command.test.ts > doctor command > should_warn_without_blocking_when_the_network_is_below_the_zk_protocol_floor
+@caatinga/cli:test: ℹ   soroban-sdk (from contract Cargo.toml):
+@caatinga/cli:test: ℹ     verifier: (not found in contracts/verifier/Cargo.toml)
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ ZK circuits:
+@caatinga/cli:test: ℹ   main
+@caatinga/cli:test: ℹ   Protocol required for verification: >= 27
+@caatinga/cli:test: ℹ   mainnet: protocol unknown (Body is unusable: Body has already been read)
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Status: ready
+@caatinga/cli:test: ℹ Production checklist: docs/production-readiness.md
+@caatinga/cli:test: ℹ Known networks: testnet, mainnet
+@caatinga/cli:test: 
+@caatinga/cli:test:  ✓ src/commands/doctor.command.test.ts (10 tests) 200ms
+@caatinga/zk:test:  ✓ src/build/detect-ptau-size.test.ts (2 tests) 30ms
+@caatinga/cli:test: stdout | src/commands/zk-init.command.test.ts > zk-init command > creates a new project when given a project name
+@caatinga/cli:test: ✔ Created ZK project at /tmp/caatinga-zk-init-JEvcJA/my-zk-dapp
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-init.command.test.ts > zk-init command > creates a minimal project without the multiplier template when --minimal is passed
+@caatinga/cli:test: ✔ Created ZK project at /tmp/caatinga-zk-init-3ls89M/my-zk-minimal
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/zk-init.command.test.ts > zk-init command > scaffolds into the current project when no name is given
+@caatinga/cli:test: ⚠ ZK scaffold added but caatinga.config.ts could not be updated automatically — follow the instructions above.
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-init.command.test.ts > zk-init command > merges zk config when scaffolding into the current project
+@caatinga/cli:test: ✔ Added ZK circuit and verifier scaffold to the current project
+@caatinga/cli:test: 
+@caatinga/core:test:  ✓ src/bindings/binding-freshness.test.ts (9 tests) 187ms
+@caatinga/cli:test: stderr | src/commands/status.command.test.ts > status command > passes the network filter through to the collector
+@caatinga/cli:test: ⚠ Bindings stale for counter (wasmHash changed since last generate) — run: npx ctg generate counter --network testnet
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/status.command.test.ts > status command > labels a verified MPC ceremony with its verification date, never as audited
+@caatinga/cli:test: ⚠ Bindings stale for counter (wasmHash changed since last generate) — run: npx ctg generate counter --network testnet
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/status.command.test.ts > status command > prints a ZK section and never lets drift affect --strict
+@caatinga/cli:test: ⚠ Bindings stale for counter (wasmHash changed since last generate) — run: npx ctg generate counter --network testnet
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/status.command.test.ts > status command > omits the ZK section for a project without ZK circuits
+@caatinga/cli:test: ⚠ Bindings stale for counter (wasmHash changed since last generate) — run: npx ctg generate counter --network testnet
+@caatinga/cli:test: 
+@caatinga/core:test:  ✓ src/fs/atomic-write-file.test.ts (10 tests) 215ms
+@caatinga/cli:test:  ✓ src/commands/status.command.test.ts (13 tests) 149ms
+@caatinga/core:test:  ✓ src/networks/resolve-network.test.ts (18 tests) 68ms
+@caatinga/cli:test: stdout | src/commands/zk-invoke.command.test.ts > zk invoke command > delegates to invokeVerifier
+@caatinga/cli:test: ℹ Network: testnet (config)
+@caatinga/cli:test: ✔ Proof verified for circuit "main"
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Verifier: verifier
+@caatinga/cli:test: ℹ Contract ID: CAJSNRSGL5BIS67LTVLFCZC6KITVRPA7YEO7YGUOBVJETMI3TONYYERP
+@caatinga/cli:test: ℹ Public signals: 33
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-invoke.command.test.ts > zk invoke command > passes --network to invokeVerifier
+@caatinga/cli:test: ℹ Network: mainnet (flag)
+@caatinga/cli:test: ✔ Proof verified for circuit "main"
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Verifier: verifier
+@caatinga/cli:test: ℹ Contract ID: CAJSNRSGL5BIS67LTVLFCZC6KITVRPA7YEO7YGUOBVJETMI3TONYYERP
+@caatinga/cli:test: ℹ Public signals: 33
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-invoke.command.test.ts > zk invoke command > blocks unattended mainnet invoke without --yes
+@caatinga/cli:test: ℹ Network: mainnet (flag)
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-invoke.command.test.ts > zk invoke command > blocks an invoke on a network below the protocol floor
+@caatinga/cli:test: ℹ Network: testnet (config)
+@caatinga/cli:test: 
+@caatinga/cli:test:  ✓ src/commands/zk-invoke.command.test.ts (6 tests) 149ms
+@caatinga/cli:test: stdout | src/commands/zk-build.command.test.ts > zk build command > delegates to buildCircuit with the configured circuit
+@caatinga/cli:test: ℹ Network: testnet (config)
+@caatinga/cli:test: ℹ Building circuit "main" with curve bls12381...
+@caatinga/cli:test: ✔ Built circuit "main"
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-build.command.test.ts > zk build command > fails on mainnet defaultNetwork without --allow-dev-ceremony
+@caatinga/cli:test: ℹ Network: mainnet (config)
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-build.command.test.ts > zk build command > fails with --network mainnet even when defaultNetwork is testnet
+@caatinga/cli:test: ℹ Network: mainnet (flag)
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-build.command.test.ts > zk build command > allows --network testnet when defaultNetwork is mainnet
+@caatinga/cli:test: ℹ Network: testnet (flag)
+@caatinga/cli:test: ℹ Building circuit "main" with curve bls12381...
+@caatinga/cli:test: ✔ Built circuit "main"
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-build.command.test.ts > zk build command > allows mainnet defaultNetwork with --allow-dev-ceremony
+@caatinga/cli:test: ℹ Network: mainnet (config)
+@caatinga/cli:test: ℹ Building circuit "main" with curve bls12381...
+@caatinga/cli:test: ✔ Built circuit "main"
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-build.command.test.ts > zk build command > allows --network mainnet with --allow-dev-ceremony
+@caatinga/cli:test: ℹ Network: mainnet (flag)
+@caatinga/cli:test: ℹ Building circuit "main" with curve bls12381...
+@caatinga/cli:test: ✔ Built circuit "main"
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/zk-invoke.command.test.ts > zk invoke command > passes --network to invokeVerifier
+@caatinga/cli:test: ⚠ [MAINNET GUARDRAIL] Mainnet operation "INVOKE" automatically confirmed via --yes or CAATINGA_ASSUME_YES.
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/zk-build.command.test.ts > zk build command > delegates to buildCircuit with the configured circuit
+@caatinga/cli:test: ⚠ Single-party development trusted setup (network: testnet). Do not use on mainnet for production.
+@caatinga/cli:test: ⚠ New proving and verification keys were generated: re-run `ctg zk prove main` before invoking.
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/zk-build.command.test.ts > zk build command > allows --network testnet when defaultNetwork is mainnet
+@caatinga/cli:test: ⚠ Single-party development trusted setup (network: testnet). Do not use on mainnet for production.
+@caatinga/cli:test: ⚠ New proving and verification keys were generated: re-run `ctg zk prove main` before invoking.
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/zk-build.command.test.ts > zk build command > allows mainnet defaultNetwork with --allow-dev-ceremony
+@caatinga/cli:test: ⚠ Single-party development trusted setup (network: mainnet). Do not use on mainnet for production.
+@caatinga/cli:test: ⚠ New proving and verification keys were generated: re-run `ctg zk prove main` before invoking.
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/zk-build.command.test.ts > zk build command > allows --network mainnet with --allow-dev-ceremony
+@caatinga/cli:test: ⚠ Single-party development trusted setup (network: mainnet). Do not use on mainnet for production.
+@caatinga/cli:test: ⚠ New proving and verification keys were generated: re-run `ctg zk prove main` before invoking.
+@caatinga/cli:test: 
+@caatinga/cli:test:  ✓ src/utils/zk-guardrails.test.ts (17 tests) 321ms
+@caatinga/cli:test: stdout | src/commands/deploy.command.test.ts > deploy command > blocks mainnet deploy of zk verifier with dev-ceremony artifacts
+@caatinga/cli:test: ℹ Network: mainnet (flag)
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/deploy.command.test.ts > deploy command > blocks mainnet deploy of zk verifier with dev-ceremony artifacts
+@caatinga/cli:test: ⚠ [MAINNET GUARDRAIL] Mainnet operation "DEPLOY" automatically confirmed via --yes or CAATINGA_ASSUME_YES.
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/zk-build.command.test.ts > zk build command > falls back to defaultNetwork when --network is omitted
+@caatinga/cli:test: ⚠ Single-party development trusted setup (network: testnet). Do not use on mainnet for production.
+@caatinga/cli:test: ⚠ New proving and verification keys were generated: re-run `ctg zk prove main` before invoking.
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-build.command.test.ts > zk build command > warns when --embed-vk is passed
+@caatinga/cli:test: ℹ Network: testnet (config)
+@caatinga/cli:test: ℹ Building circuit "main" with curve bls12381...
+@caatinga/cli:test: ✔ Built circuit "main"
+@caatinga/cli:test: 
+@caatinga/cli:test:  ✓ src/commands/zk-build.command.test.ts (10 tests) 158ms
+@caatinga/cli:test:  ✓ src/commands/deploy.command.test.ts (12 tests) 232ms
+@caatinga/core:test:  ✓ src/contracts/wasm.test.ts (12 tests) 120ms
+@caatinga/core:test:  ✓ src/frontend/evaluate-env-drift.test.ts (8 tests) 355ms
+@caatinga/cli:test:  ✓ src/commands/build.command.test.ts (6 tests) 60ms
+@caatinga/zk:test:  ✓ src/prove/prove-circuit.test.ts (1 test) 15ms
+@caatinga/zk:test: 
+@caatinga/zk:test:  Test Files  18 passed | 2 skipped (20)
+@caatinga/zk:test:       Tests  123 passed | 6 skipped (129)
+@caatinga/zk:test:    Start at  10:25:43
+@caatinga/zk:test:    Duration  5.47s (transform 4.41s, setup 0ms, collect 15.25s, tests 4.79s, environment 15ms, prepare 7.91s)
+@caatinga/zk:test: 
+@caatinga/core:test:  ✓ src/zk/estimate-verify-cost.test.ts (19 tests) 214ms
+@caatinga/core:test:  ✓ src/contracts/upgrade-contract.test.ts (5 tests) 298ms
+@caatinga/core:test:  ✓ src/stellar-cli/run-command-version.test.ts (7 tests) 370ms
+@caatinga/cli:test: stderr | src/commands/identity.command.test.ts > identity command temp archive handling > should_write_the_archive_into_a_0700_directory_under_an_unpredictable_name
+@caatinga/cli:test: ✔ Exported /tmp/caatinga-identity-test-Az5GnO/stellar-home-lvDcvh (18 bytes, base64 on stdout)
+@caatinga/cli:test: 
+@caatinga/core:test:  ✓ src/contracts/estimate-deploy-cost.test.ts (5 tests) 210ms
+@caatinga/cli:test: stderr | src/commands/identity.command.test.ts > identity command temp archive handling > should_leave_no_archive_behind_after_a_successful_export
+@caatinga/cli:test: ✔ Exported /tmp/caatinga-identity-test-Xg4BMP/stellar-home-EMNzEp (18 bytes, base64 on stdout)
+@caatinga/cli:test: 
+@caatinga/core:test:  ✓ src/stellar-cli/parse-contract-id.test.ts (17 tests) 108ms
+@caatinga/cli:test: stderr | src/commands/identity.command.test.ts > identity command temp archive handling > should_remove_the_archive_directory_even_when_tar_fails
+@caatinga/cli:test: 
+@caatinga/cli:test: ──────────────────────────────────────────────────
+@caatinga/cli:test:   ✖ Error
+@caatinga/cli:test: ──────────────────────────────────────────────────
+@caatinga/cli:test:   tar: exploded
+@caatinga/cli:test: 
+@caatinga/cli:test:   Code: CAATINGA_UNEXPECTED_ERROR
+@caatinga/cli:test: ──────────────────────────────────────────────────
+@caatinga/cli:test: 
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/identity.command.test.ts > identity command temp archive handling > should_not_leak_any_file_into_the_temp_directory_it_was_given
+@caatinga/cli:test: ✔ Exported /tmp/caatinga-identity-test-2pzJXS/stellar-home-bwAtIM (18 bytes, base64 on stdout)
+@caatinga/cli:test: 
+@caatinga/core:test:  ✓ src/contracts/resolve-method-args.test.ts (18 tests) 98ms
+@caatinga/cli:test: stderr | src/commands/identity.command.test.ts > identity command temp archive handling > should_reject_symlink_members_before_extracting
+@caatinga/cli:test: 
+@caatinga/cli:test: ──────────────────────────────────────────────────
+@caatinga/cli:test:   ✖ Error
+@caatinga/cli:test: ──────────────────────────────────────────────────
+@caatinga/cli:test:   Refusing to import archive: entry "link" is not a regular file or directory
+@caatinga/cli:test: 
+@caatinga/cli:test:   Code: CAATINGA_UNEXPECTED_ERROR
+@caatinga/cli:test: ──────────────────────────────────────────────────
+@caatinga/cli:test: 
+@caatinga/cli:test: 
+@caatinga/core:test:  ✓ src/artifacts/update-artifact.test.ts (4 tests) 33ms
+@caatinga/cli:test: stdout | src/commands/identity.command.test.ts > identity command temp archive handling > should_extract_with_portable_tar_options_and_secure_modes
+@caatinga/cli:test: ✔ Imported identity config into /tmp/caatinga-identity-test-E8M4XT/stellar-home
+@caatinga/cli:test: 
+@caatinga/core:test:  ✓ src/contracts/generate-bindings-graph.test.ts (5 tests) 223ms
+@caatinga/cli:test: stderr | src/commands/identity.command.test.ts > defaultStellarHome env precedence (#233) > should_export_from_STELLAR_HOME_when_no_path_flag_is_given
+@caatinga/cli:test: ✔ Exported /tmp/caatinga-stellar-home-MbXwtc (18 bytes, base64 on stdout)
+@caatinga/cli:test: 
+@caatinga/cli:test:  ✓ src/commands/identity.command.test.ts (14 tests) 357ms
+@caatinga/cli:test: stdout | src/program.test.ts > createProgram > uses the target directory basename as project name when init receives an absolute path
+@caatinga/cli:test: ✔ Project created
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Project: absolute-path-app
+@caatinga/cli:test: ℹ Template: react-vite-counter@0.1.0
+@caatinga/cli:test: ℹ Path: /tmp/caatinga-cli-init-GIgDCu/absolute-path-app
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Next steps:
+@caatinga/cli:test: ℹ   cd /tmp/caatinga-cli-init-GIgDCu/absolute-path-app
+@caatinga/cli:test: ℹ   npm install
+@caatinga/cli:test: ℹ   npx ctg build    counter
+@caatinga/cli:test: ℹ   npx ctg deploy   counter --network testnet --source <identity>
+@caatinga/cli:test: ℹ   npm run dev
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Note: deploy generates TypeScript bindings automatically (--no-generate to skip) —
+@caatinga/cli:test: ℹ the dApp reads the contract ID from caatinga.artifacts.json.
+@caatinga/cli:test: ℹ If generation fails, recover with: npx ctg generate --network testnet
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-init.command.test.ts > zk-init command > adds zk to a project that has no contracts yet
+@caatinga/cli:test: ✔ Added ZK circuit and verifier scaffold to the current project
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/zk-init.command.test.ts > zk-init command > fails before overwriting existing zk files unless --force is passed
+@caatinga/cli:test: 
+@caatinga/cli:test: ──────────────────────────────────────────────────
+@caatinga/cli:test:   ✖ Error
+@caatinga/cli:test: ──────────────────────────────────────────────────
+@caatinga/cli:test:   ZK scaffold files already exist: circuits/main.circom. Re-run with --force to overwrite them.
+@caatinga/cli:test: 
+@caatinga/cli:test:   Code: CAATINGA_UNEXPECTED_ERROR
+@caatinga/cli:test: ──────────────────────────────────────────────────
+@caatinga/cli:test: 
+@caatinga/cli:test: 
+@caatinga/core:test:  ✓ src/contracts/inspect-contract.test.ts (3 tests) 85ms
+@caatinga/cli:test:  ✓ src/commands/zk-init.command.test.ts (24 tests) 2168ms
+@caatinga/cli:test:    ✓ zk-init command > creates a new project when given a project name 443ms
+@caatinga/cli:test:    ✓ zk-init command > adds zk to a project that has no contracts yet 1268ms
+@caatinga/cli:test:  ✓ src/program.test.ts (77 tests) 597ms
+@caatinga/client:test:  ✓ src/react/wallet-provider.test.ts (6 tests) 186ms
+@caatinga/client:test: 
+@caatinga/client:test:  Test Files  17 passed (17)
+@caatinga/client:test:       Tests  185 passed (185)
+@caatinga/client:test:    Start at  10:25:43
+@caatinga/client:test:    Duration  6.68s (transform 2.56s, setup 0ms, collect 7.37s, tests 1.09s, environment 3.13s, prepare 7.03s)
+@caatinga/client:test: 
+@caatinga/core:test:  ✓ src/release/package-manifest.test.ts (8 tests) 56ms
+@caatinga/cli:test: stderr | src/commands/estimate.command.test.ts > estimate verify command > should_check_the_protocol_version_when_a_network_is_given
+@caatinga/cli:test: 
+@caatinga/cli:test: ──────────────────────────────────────────────────
+@caatinga/cli:test:   ✖ Error
+@caatinga/cli:test: ──────────────────────────────────────────────────
+@caatinga/cli:test:   ctg estimate verify estimate-main requires protocol 27 or newer on network "testnet", but it is at protocol 26.
+@caatinga/cli:test: 
+@caatinga/cli:test:   Code: CAATINGA_ZK_PROTOCOL_VERSION_UNSUPPORTED
+@caatinga/cli:test: 
+@caatinga/cli:test:   Hint: The verifier is built with soroban-sdk 27, which targets protocol 27. Target a network that has upgraded, or a different network.
+@caatinga/cli:test: ──────────────────────────────────────────────────
+@caatinga/cli:test: 
+@caatinga/cli:test: 
+@caatinga/cli:test:  ✓ src/commands/estimate.command.test.ts (6 tests) 204ms
+@caatinga/cli:test:  ✓ src/commands/regression.command.test.ts (5 tests) 126ms
+@caatinga/cli:test: stdout | src/commands/regression.command.test.ts > regression command > blocks unattended mainnet deploy without --yes
+@caatinga/cli:test: ℹ Network: mainnet (flag)
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/regression.command.test.ts > regression command > deploys on mainnet when --yes is passed
+@caatinga/cli:test: ℹ Network: mainnet (flag)
+@caatinga/cli:test: ℹ Deploying on mainnet (--if-changed)...
+@caatinga/cli:test: ℹ Generating bindings...
+@caatinga/cli:test: ℹ Running smoke reads...
+@caatinga/cli:test: ✔ Regression recipe complete
+@caatinga/cli:test: stderr | src/commands/regression.command.test.ts > regression command > deploys on mainnet when --yes is passed
+@caatinga/cli:test: ⚠ [MAINNET GUARDRAIL] Mainnet operation "DEPLOY" automatically confirmed via --yes or CAATINGA_ASSUME_YES.
+@caatinga/cli:test: 
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/regression.command.test.ts > regression command > does not require confirmation when the deploy step is skipped
+@caatinga/cli:test: ℹ Network: mainnet (flag)
+@caatinga/cli:test: ℹ Generating bindings...
+@caatinga/cli:test: ℹ Running smoke reads...
+@caatinga/cli:test: ✔ Regression recipe complete
+@caatinga/cli:test: 
+@caatinga/core:test:  ✓ src/contracts/read-contract.test.ts (3 tests) 135ms
+@caatinga/cli:test:  ✓ src/commands/doctor-bindings.test.ts (6 tests) 16ms
+@caatinga/core:test:  ✓ src/stellar-cli/compat.test.ts (15 tests) 45ms
+@caatinga/core:test:  ✓ src/config/load-config.test.ts (8 tests) 1416ms
+@caatinga/core:test:    ✓ loadConfig > should_load_and_validate_exported_default_config 1037ms
+@caatinga/cli:test: stdout | src/commands/identity.roundtrip.test.ts > identity export/import round trip > should_accept_the_dot_directory_entry_emitted_by_tar_c_dot
+@caatinga/cli:test: ✔ Imported identity config into /tmp/caatinga-identity-roundtrip-ZlhPju/target
+@caatinga/cli:test: 
+@caatinga/core:test:  ✓ src/shell/is-transient-command-failure.test.ts (21 tests) 41ms
+@caatinga/core:test:  ✓ src/errors/to-caatinga-error.test.ts (14 tests) 39ms
+@caatinga/cli:test: stdout | src/commands/identity.roundtrip.test.ts > identity export/import round trip > should_allow_a_symlinked_target_ancestor_without_changing_existing_directory_modes
+@caatinga/cli:test: ✔ Imported identity config into /tmp/caatinga-identity-roundtrip-2mg6Kt/linked/stellar
+@caatinga/cli:test: 
+@caatinga/cli:test:  ✓ src/commands/identity.roundtrip.test.ts (8 tests) 591ms
+@caatinga/core:test:  ✓ src/templates/template-manifest.schema.test.ts (10 tests) 56ms
+@caatinga/cli:test: stdout | src/commands/zk-import-ceremony.command.test.ts > zk import-ceremony command > should_import_the_named_circuit
+@caatinga/cli:test: ℹ Importing MPC ceremony artifacts for circuit "other"...
+@caatinga/cli:test: ℹ From: /tmp/ceremony
+@caatinga/cli:test: ℹ Into: .artifacts/zk/other
+@caatinga/cli:test: ✔ Imported MPC ceremony artifacts for circuit "other"
+@caatinga/cli:test: ℹ Public signals: 1
+@caatinga/cli:test: ℹ Proving key: .artifacts/zk/other/circuit_final.zkey
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ The dev-ceremony mainnet guardrail no longer applies to this circuit. Deploy and invoke on mainnet are now allowed with these artifacts.
+@caatinga/cli:test: ℹ Artifact hashes are pinned in ceremony.json; mainnet deploy/invoke refuse them if they change.
+@caatinga/cli:test: ℹ Run `ctg zk verify-ceremony other` to check the proving key against the powers-of-tau offline.
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/zk-import-ceremony.command.test.ts > zk import-ceremony command > should_import_the_named_circuit
+@caatinga/cli:test: ⚠ Audit the ceremony before deploying for real: Caatinga checks circuit compatibility and artifact integrity, not the ceremony's trustworthiness.
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-import-ceremony.command.test.ts > zk import-ceremony command > should_pass_provenance_flags_through_to_the_manifest
+@caatinga/cli:test: ℹ Importing MPC ceremony artifacts for circuit "main"...
+@caatinga/cli:test: ℹ From: /tmp/ceremony
+@caatinga/cli:test: ℹ Into: .artifacts/zk/main
+@caatinga/cli:test: ✔ Imported MPC ceremony artifacts for circuit "main"
+@caatinga/cli:test: ℹ Public signals: 1
+@caatinga/cli:test: ℹ Proving key: .artifacts/zk/main/circuit_final.zkey
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ The dev-ceremony mainnet guardrail no longer applies to this circuit. Deploy and invoke on mainnet are now allowed with these artifacts.
+@caatinga/cli:test: ℹ Artifact hashes are pinned in ceremony.json; mainnet deploy/invoke refuse them if they change.
+@caatinga/cli:test: ℹ Run `ctg zk verify-ceremony main` to check the proving key against the powers-of-tau offline.
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/zk-import-ceremony.command.test.ts > zk import-ceremony command > should_pass_provenance_flags_through_to_the_manifest
+@caatinga/cli:test: ⚠ Audit the ceremony before deploying for real: Caatinga checks circuit compatibility and artifact integrity, not the ceremony's trustworthiness.
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-import-ceremony.command.test.ts > zk import-ceremony command > should_reject_--participants_zero
+@caatinga/cli:test: ℹ Importing MPC ceremony artifacts for circuit "main"...
+@caatinga/cli:test: ℹ From: /tmp/ceremony
+@caatinga/cli:test: ℹ Into: .artifacts/zk/main
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-import-ceremony.command.test.ts > zk import-ceremony command > should_reject_--participants_0
+@caatinga/cli:test: ℹ Importing MPC ceremony artifacts for circuit "main"...
+@caatinga/cli:test: ℹ From: /tmp/ceremony
+@caatinga/cli:test: ℹ Into: .artifacts/zk/main
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-import-ceremony.command.test.ts > zk import-ceremony command > should_reject_--retrieved-at_not-a-date
+@caatinga/cli:test: ℹ Importing MPC ceremony artifacts for circuit "main"...
+@caatinga/cli:test: ℹ From: /tmp/ceremony
+@caatinga/cli:test: ℹ Into: .artifacts/zk/main
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-import-ceremony.command.test.ts > zk import-ceremony command > should_default_to_the_first_configured_circuit
+@caatinga/cli:test: ℹ Importing MPC ceremony artifacts for circuit "main"...
+@caatinga/cli:test: ℹ From: /tmp/ceremony
+@caatinga/cli:test: ℹ Into: .artifacts/zk/main
+@caatinga/cli:test: ✔ Imported MPC ceremony artifacts for circuit "main"
+@caatinga/cli:test: ℹ Public signals: 2
+@caatinga/cli:test: ℹ Proving key: .artifacts/zk/main/circuit_final.zkey
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ The dev-ceremony mainnet guardrail no longer applies to this circuit. Deploy and invoke on mainnet are now allowed with these artifacts.
+@caatinga/cli:test: ℹ Artifact hashes are pinned in ceremony.json; mainnet deploy/invoke refuse them if they change.
+@caatinga/cli:test: ℹ Run `ctg zk verify-ceremony main` to check the proving key against the powers-of-tau offline.
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/zk-import-ceremony.command.test.ts > zk import-ceremony command > should_default_to_the_first_configured_circuit
+@caatinga/cli:test: ⚠ Audit the ceremony before deploying for real: Caatinga checks circuit compatibility and artifact integrity, not the ceremony's trustworthiness.
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/zk-import-ceremony.command.test.ts > zk import-ceremony command > should_report_incompatible_ceremony_artifacts
+@caatinga/cli:test: ℹ Importing MPC ceremony artifacts for circuit "main"...
+@caatinga/cli:test: ℹ From: /tmp/ceremony
+@caatinga/cli:test: ℹ Into: .artifacts/zk/main
+@caatinga/cli:test: 
+@caatinga/cli:test:  ✓ src/commands/zk-import-ceremony.command.test.ts (9 tests) 104ms
+@caatinga/cli:test: stdout | src/commands/generate.command.test.ts > generate command > fails generate when strict network has no artifacts
+@caatinga/cli:test: ℹ Network: testnet (flag)
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/commands/generate.command.test.ts > generate command > fails generate when strict network has no artifacts
+@caatinga/cli:test: 
+@caatinga/cli:test: ──────────────────────────────────────────────────
+@caatinga/cli:test:   ✖ Error
+@caatinga/cli:test: ──────────────────────────────────────────────────
+@caatinga/cli:test:   No deployment artifacts for network "testnet".
+@caatinga/cli:test: 
+@caatinga/cli:test:   Code: CAATINGA_NETWORK_ARTIFACTS_MISSING
+@caatinga/cli:test: 
+@caatinga/cli:test:   Hint: Run npx ctg deploy --network testnet before generate.
+@caatinga/cli:test: ──────────────────────────────────────────────────
+@caatinga/cli:test: 
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/utils/mainnet-guardrails.test.ts > confirmMainnetOperation > should_pass_when_yes_option_is_true
+@caatinga/cli:test: ⚠ [MAINNET GUARDRAIL] Mainnet operation "DEPLOY" automatically confirmed via --yes or CAATINGA_ASSUME_YES.
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/utils/mainnet-guardrails.test.ts > confirmMainnetOperation > should_pass_when_CAATINGA_ASSUME_YES_env_var_is_set
+@caatinga/cli:test: ⚠ [MAINNET GUARDRAIL] Mainnet operation "UPGRADE" automatically confirmed via --yes or CAATINGA_ASSUME_YES.
+@caatinga/cli:test: 
+@caatinga/cli:test: stderr | src/utils/mainnet-guardrails.test.ts > confirmMainnetOperation > should_not_resolve_target_details_when_bypassed_with_yes
+@caatinga/cli:test: ⚠ [MAINNET GUARDRAIL] Mainnet operation "UPGRADE" automatically confirmed via --yes or CAATINGA_ASSUME_YES.
+@caatinga/cli:test: 
+@caatinga/cli:test:  ✓ src/commands/generate.command.test.ts (6 tests) 79ms
+@caatinga/cli:test:  ✓ src/utils/mainnet-guardrails.test.ts (7 tests) 76ms
+@caatinga/cli:test:  ✓ src/commands/init.command.test.ts (4 tests) 43ms
+@caatinga/core:test:  ✓ src/artifacts/project-status.test.ts (4 tests) 234ms
+@caatinga/core:test:  ✓ src/contracts/source-account.test.ts (14 tests) 59ms
+@caatinga/core:test:  ✓ src/errors/error-codes.test.ts (7 tests) 646ms
+@caatinga/core:test:    ✓ CaatingaErrorCode > should_not_construct_public_errors_with_inline_unprefixed_codes 385ms
+@caatinga/core:test:  ✓ src/frontend/ensure-buffer-dependency.test.ts (11 tests) 306ms
+@caatinga/core:test:  ✓ src/artifacts/artifacts-lock.test.ts (6 tests) 564ms
+@caatinga/cli:test: stdout | src/commands/doctor-deploy-coverage.test.ts > reportDeployCoverage > should_print_advisory_when_coverage_is_incomplete_without_throwing
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Deploy coverage (testnet):
+@caatinga/cli:test: ℹ ✓ token — CTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+@caatinga/cli:test: ℹ ✗ marketplace
+@caatinga/cli:test: ℹ   Run: npx ctg deploy marketplace --network testnet --source <identity>
+@caatinga/cli:test: 
+@caatinga/cli:test: ℹ Advisory: not all configured contracts are deployed on testnet (marketplace).
+@caatinga/cli:test: 
+@caatinga/cli:test:  ✓ src/commands/doctor-deploy-coverage.test.ts (3 tests) 23ms
+@caatinga/cli:test:  ✓ src/commands/read.command.test.ts (5 tests) 51ms
+@caatinga/cli:test:  ✓ src/diagnostics/rust-diagnostic.test.ts (10 tests) 17ms
+@caatinga/cli:test:  ✓ src/commands/upgrade.command.test.ts (4 tests) 83ms
+@caatinga/cli:test: stdout | src/commands/upgrade.command.test.ts > upgrade command > should_call_upgradeContractInPlace_with_source_and_network
+@caatinga/cli:test: ℹ Network: testnet (flag)
+@caatinga/cli:test: ✔ Upgrade complete
+@caatinga/cli:test: ℹ Contract: sticker
+@caatinga/cli:test: ℹ Contract ID: C2222222222222222222222222222222222222222222222222222222
+@caatinga/cli:test: ℹ WASM hash: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@caatinga/cli:test: ℹ Artifacts updated: /tmp/caatinga.artifacts.json
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/upgrade.command.test.ts > upgrade command > should_pass_if_changed_and_expected_hash
+@caatinga/cli:test: ℹ Network: testnet (config)
+@caatinga/cli:test: ✔ Upgrade complete
+@caatinga/cli:test: ℹ Contract: sticker
+@caatinga/cli:test: ℹ Contract ID: C2222222222222222222222222222222222222222222222222222222
+@caatinga/cli:test: ℹ WASM hash: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@caatinga/cli:test: ℹ Artifacts updated: /tmp/caatinga.artifacts.json
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/upgrade.command.test.ts > upgrade command > should_run_generate_and_sync_env_when_requested
+@caatinga/cli:test: ℹ Network: testnet (config)
+@caatinga/cli:test: ✔ Upgrade complete
+@caatinga/cli:test: ℹ Contract: sticker
+@caatinga/cli:test: ℹ Contract ID: C2222222222222222222222222222222222222222222222222222222
+@caatinga/cli:test: ℹ WASM hash: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@caatinga/cli:test: ℹ Artifacts updated: /tmp/caatinga.artifacts.json
+@caatinga/cli:test: 
+@caatinga/cli:test: ✔ Frontend env written: .env.local
+@caatinga/cli:test: 
+@caatinga/cli:test: ✔ Bindings generated
+@caatinga/cli:test: ℹ   sticker → ./src/contracts/generated/sticker
+@caatinga/cli:test: 
+@caatinga/cli:test: stdout | src/commands/upgrade.command.test.ts > upgrade command > should_not_upload_when_upgrade_is_skipped
+@caatinga/cli:test: ℹ Network: testnet (config)
+@caatinga/cli:test: ℹ [skipped] sticker — WASM unchanged on testnet
+@caatinga/cli:test: ℹ   Contract ID: C2222222222222222222222222222222222222222222222222222222
+@caatinga/cli:test: 
+@caatinga/core:test:  ✓ src/stellar-cli/probe-stellar-cli-features.test.ts (7 tests) 181ms
+@caatinga/core:test:  ✓ src/templates/official-templates-manifest.test.ts (5 tests) 96ms
+@caatinga/core:test:  ✓ src/stellar-cli/stellar-cli-fixture-matrix.test.ts (25 tests) 91ms
+@caatinga/core:test:  ✓ src/contracts/verify-dependency-contract.test.ts (4 tests) 59ms
+@caatinga/core:test:  ✓ src/scaffold/create-minimal-project.test.ts (3 tests) 162ms
+@caatinga/core:test:  ✓ src/contracts/placeholder-engine.test.ts (8 tests) 45ms
+@caatinga/core:test:  ✓ src/artifacts/artifact.schema.test.ts (12 tests) 88ms
+@caatinga/cli:test:  ✓ src/utils/semver-compare.test.ts (7 tests) 26ms
+@caatinga/core:test:  ✓ src/artifacts/read-write-artifacts.test.ts (6 tests) 214ms
+@caatinga/cli:test:  ✓ src/commands/ci.command.test.ts (4 tests) 29ms
+@caatinga/core:test:  ✓ src/networks/mainnet-guardrails.test.ts (6 tests) 25ms
+@caatinga/cli:test:  ✓ src/commands/smoke.command.test.ts (4 tests) 64ms
+@caatinga/cli:test:  ✓ src/commands/zk-verify-ceremony.command.test.ts (3 tests) 62ms
+@caatinga/cli:test: stdout | src/commands/zk-verify-ceremony.command.test.ts > zk verify-ceremony command > should_report_CAATINGA_ZK_CEREMONY_TAMPERED
+@caatinga/cli:test: ℹ Verifying imported ceremony for circuit "main"...
+@caatinga/cli:test: 
+@caatinga/core:test:  ✓ src/scaffold/create-zk-project.test.ts (2 tests) 215ms
+@caatinga/core:test:  ✓ src/contracts/verify-expect.test.ts (15 tests) 141ms
+@caatinga/core:test:  ✓ src/config/validate-contract-graph.test.ts (6 tests) 22ms
+@caatinga/cli:test:  ✓ src/diagnostics/dependencies-diagnostic.test.ts (3 tests) 180ms
+@caatinga/cli:test:  ✓ src/commands/zk-prove.command.test.ts (2 tests) 30ms
+@caatinga/cli:test: stdout | src/commands/zk-prove.command.test.ts > zk prove command > delegates to proveCircuit
+@caatinga/cli:test: ✔ Generated proof for circuit "main"
+@caatinga/cli:test: ℹ Proof written to: .artifacts/zk/main/proof.json
+@caatinga/cli:test: 
+@caatinga/cli:test:  ✓ src/utils/logger.test.ts (5 tests) 69ms
+@caatinga/cli:test:  ✓ src/diagnostics/project-diagnostic.test.ts (5 tests) 21ms
+@caatinga/cli:test:  ✓ src/utils/template-path.test.ts (3 tests) 36ms
+@caatinga/core:test:  ✓ src/contracts/build-workspace.test.ts (2 tests) 116ms
+@caatinga/core:test:  ✓ src/contracts/resolve-deploy-args.test.ts (5 tests) 12ms
+@caatinga/core:test:  ✓ src/compat/compat.test.ts (4 tests) 55ms
+@caatinga/core:test:  ✓ src/public-api/export-manifest.test.ts (3 tests) 7ms
+@caatinga/cli:test:  ✓ src/commands/identity.ci-restore.test.ts (3 tests) 729ms
+@caatinga/cli:test:    ✓ identity export → CI restore script > should_restore_a_ctg_identity_export_archive_into_config_stellar 433ms
+@caatinga/core:test:  ✓ src/stellar-sdk/compat.test.ts (9 tests) 57ms
+@caatinga/core:test:  ✓ src/shell/run-command.test.ts (6 tests) 39ms
+@caatinga/cli:test:  ✓ src/utils/zk-install-progress.test.ts (3 tests) 39ms
+@caatinga/cli:test:  ✓ src/utils/cli-name.test.ts (3 tests) 56ms
+@caatinga/core:test:  ✓ src/stellar-cli/parse-submitted-transaction.test.ts (7 tests) 51ms
+@caatinga/core:test:  ✓ src/contracts/upload-wasm.test.ts (2 tests) 72ms
+@caatinga/core:test:  ✓ src/stellar-sdk/check-stellar-sdk-version.test.ts (3 tests) 305ms
+@caatinga/core:test:  ✓ src/frontend/bindings-config-hint.test.ts (5 tests) 81ms
+@caatinga/core:test:  ✓ src/contracts/build-generate-network-args.test.ts (6 tests) 11ms
+@caatinga/cli:test:  ✓ src/templates/template-scripts.test.ts (2 tests) 16ms
+@caatinga/cli:test:  ✓ src/utils/zk-circuit.test.ts (4 tests) 20ms
+@caatinga/cli:test:  ✓ src/diagnostics/node-diagnostic.test.ts (2 tests) 9ms
+@caatinga/cli:test:  ✓ src/dev-resolution.test.ts (1 test) 17ms
+@caatinga/core:test:  ✓ src/stellar-cli/build-stellar-network-args.test.ts (4 tests) 5ms
+@caatinga/core:test:  ✓ src/contracts/is-transient-deploy-failure.test.ts (5 tests) 51ms
+@caatinga/cli:test:  ✓ src/diagnostics/source-diagnostic.test.ts (3 tests) 30ms
+@caatinga/core:test:  ✓ src/contracts/resolve-default-contract.test.ts (2 tests) 18ms
+@caatinga/cli:test:  ✓ src/commands/version.command.test.ts (1 test) 39ms
+@caatinga/core:test:  ✓ src/compat/exports-snapshot.test.ts (2 tests) 38ms
+@caatinga/core:test:  ✓ src/contracts/run-smoke.test.ts (5 tests) 10ms
+@caatinga/core:test:  ✓ src/recovery/recovery-scenarios.test.ts (4 tests) 52ms
+@caatinga/core:test:  ✓ src/errors/format-caatinga-error.test.ts (5 tests) 22ms
+@caatinga/core:test:  ✓ src/networks/network-metadata.test.ts (5 tests) 12ms
+@caatinga/core:test:  ✓ src/contracts/resolve-deploy-order.test.ts (4 tests) 14ms
+@caatinga/core:test:  ✓ src/artifacts/metadata.test.ts (2 tests) 19ms
+@caatinga/cli:test: error: unknown option '--help'
+@caatinga/cli:test: (Did you mean --help?)
+@caatinga/cli:test:  ✓ src/commands/dev.command.test.ts (2 tests) 14ms
+@caatinga/cli:test: 
+@caatinga/cli:test:  Test Files  43 passed (43)
+@caatinga/cli:test:       Tests  348 passed (348)
+@caatinga/cli:test:    Start at  10:25:43
+@caatinga/cli:test:    Duration  11.26s (transform 8.20s, setup 0ms, collect 61.44s, tests 7.49s, environment 31ms, prepare 14.82s)
+@caatinga/cli:test: 
+@caatinga/core:test:  ✓ src/bindings/binding-marker.test.ts (4 tests) 44ms
+@caatinga/core:test:  ✓ src/contracts/read-contract-sdk-version.test.ts (1 test) 12ms
+@caatinga/core:test:  ✓ src/stellar-cli/stellar-cli-output-parser.test.ts (6 tests) 33ms
+@caatinga/core:test:  ✓ src/retry.test.ts (4 tests) 44ms
+@caatinga/core:test:  ✓ src/stellar-cli/parse-wasm-hash.test.ts (4 tests) 19ms
+@caatinga/core:test:  ✓ src/stellar-cli/parse-stellar-cli-version.fixtures.test.ts (5 tests) 21ms
+@caatinga/core:test:  ✓ src/shell/resolve-subprocess-env.test.ts (3 tests) 12ms
+@caatinga/core:test:  ✓ src/contracts/resolve-contract.test.ts (2 tests) 8ms
+@caatinga/core:test:  ✓ src/release/archive-contains-path-script.test.ts (3 tests) 27ms
+@caatinga/core:test:  ✓ src/ci/is-transient-testnet-smoke-failure.test.ts (7 tests) 7ms
+@caatinga/core:test:  ✓ src/contracts/validate-source-shape.test.ts (5 tests) 10ms
+@caatinga/core:test:  ✓ src/stellar-cli/stellar-cli-output.fixtures.test.ts (4 tests) 9ms
+@caatinga/core:test:  ✓ src/release/package-naming-contract.test.ts (3 tests) 20ms
+@caatinga/core:test:  ✓ src/shell/check-binary.test.ts (2 tests) 12ms
+@caatinga/core:test:  ✓ src/stellar-cli/deploy-failure.fixtures.test.ts (2 tests) 9ms
+@caatinga/core:test:  ✓ src/config/is-dependencies-not-installed-error.test.ts (3 tests) 6ms
+@caatinga/core:test:  ✓ src/config/schema-type-exports.test.ts (1 test) 10ms
+@caatinga/core:test:  ✓ src/contracts/dependency-graph.test.ts (1 test) 13ms
+@caatinga/core:test:  ✓ src/contracts/smoke-args.test.ts (2 tests) 11ms
+@caatinga/core:test:  ✓ src/contracts/deploy-skip.test.ts (1 test) 6ms
+@caatinga/core:test:  ✓ src/soroban/assert-soroban-symbol.test.ts (2 tests) 8ms
+@caatinga/core:test:  ✓ src/artifacts/migrate-artifacts.test.ts (2 tests) 3ms
+@caatinga/core:test:  ✓ src/compat/export-surface.test.ts (3 tests) 6ms
+@caatinga/core:test:  ✓ test/errors/caatinga-error-code.test.ts (1 test) 12ms
+@caatinga/core:test: 
+@caatinga/core:test:  Test Files  97 passed (97)
+@caatinga/core:test:       Tests  712 passed (712)
+@caatinga/core:test:    Start at  10:25:43
+@caatinga/core:test:    Duration  12.93s (transform 10.73s, setup 0ms, collect 34.79s, tests 15.52s, environment 81ms, prepare 29.64s)
+@caatinga/core:test: 
+
+ Tasks:    7 successful, 7 total
+Cached:    3 cached, 7 total
+  Time:    13.789s 
+
+=== exit test: 0

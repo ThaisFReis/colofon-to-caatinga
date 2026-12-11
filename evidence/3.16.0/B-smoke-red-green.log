@@ -1,0 +1,14 @@
+# run-smoke.test.ts against origin/main 934efd0 source (red), then with the fix (green)
+## red
+   × runSmokeReads > checks postDeployRead with object placeholder 10ms
+     → expected [ { contract: 'registry', …(3) } ] to deeply equal [ { contract: 'registry', …(3) } ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/contracts/run-smoke.test.ts > runSmokeReads > checks postDeployRead with object placeholder
+AssertionError: expected [ { contract: 'registry', …(3) } ] to deeply equal [ { contract: 'registry', …(3) } ]
+-     "passed": true,
++     "passed": false,
+      Tests  1 failed | 4 passed (5)
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vitest run src/contracts/run-smoke.test.ts
+## green
+ ✓ src/contracts/run-smoke.test.ts (5 tests) 10ms
+      Tests  5 passed (5)

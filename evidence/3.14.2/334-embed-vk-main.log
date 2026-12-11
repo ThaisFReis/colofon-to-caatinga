@@ -1,0 +1,9 @@
+$ ctg zk build age --embed-vk   # circuit age -> verifierContract age_verifier
+⚠ `--embed-vk` writes contracts/verifier/src/vk.rs and enables the `verify_proof_embedded` entrypoint.
+⚠ The key is compiled into the contract: run `ctg build verifier` and `ctg upgrade verifier --source <admin>` (same contractId) before `ctg zk invoke <circuit> --embed-vk`. A verifier deployed without an upgrade entrypoint needs one `ctg deploy verifier --upgrade` (new contractId) instead.
+⚠ Prefer the dynamic VK flow (`verify_proof`) while the circuit is still changing; embedded VK suits a frozen circuit.
+✔ Built circuit "age"
+⚠ Single-party development trusted setup (network: testnet). Do not use on mainnet for production.
+⚠ New proving and verification keys were generated: re-run `ctg zk prove age` before invoking.
+$ git status --short
+ M contracts/verifier/src/vk.rs
