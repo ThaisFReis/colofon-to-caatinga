@@ -42,9 +42,22 @@ building a real project, and the full log.
 
 Each fix is on its own branch from Caatinga `main` (`934efd0`). The nine steps of Caatinga's main CI job pass on each
 branch (obfuscation guard, lint, format, version alignment, typecheck, docs check, template imports, build, test).
-Fix A also passes the CI job that runs the Rust embedded-VK equivalence test, and a three-circuit run with real circom and snarkjs (no network). The jobs that need a Stellar network were
-not run. In fixes A, B and C, the new tests fail without the fix and pass with it. The numbers and logs are in
+Fix A also passes the CI job that runs the Rust embedded-VK equivalence test, and a three-circuit run with real circom and snarkjs (no network). The two testnet workflows are disabled on forks and
+were not run. In fixes A, B and C, the new tests fail without the fix and pass with it. The numbers and logs are in
 [CONTRIBUTIONS.md](CONTRIBUTIONS.md#test-results-on-caatinga-3160) and [`evidence/3.16.0/`](evidence/3.16.0/).
+
+### CI on GitHub
+
+The upstream workflows for our pull requests wait for a maintainer to approve them. To get the same checks now, we
+opened one pull request per branch inside our own fork. They ran Caatinga's `CI` workflow, with all three jobs
+(`ci`, `zk-verifier-cargo`, `stellar-cli-matrix`) green:
+
+| Branch | Upstream PR | CI run in the fork |
+| --- | --- | --- |
+| A | [#400](https://github.com/Dione-b/caatinga/pull/400) | [passed](https://github.com/ThaisFReis/caatinga/actions/runs/48933204464) |
+| D | [#401](https://github.com/Dione-b/caatinga/pull/401) | [passed](https://github.com/ThaisFReis/caatinga/actions/runs/48933208727) |
+| C | [#402](https://github.com/Dione-b/caatinga/pull/402) | [passed](https://github.com/ThaisFReis/caatinga/actions/runs/48933213636) |
+| B | [#403](https://github.com/Dione-b/caatinga/pull/403) | [passed](https://github.com/ThaisFReis/caatinga/actions/runs/48933217677) |
 
 ### Check one result yourself
 
