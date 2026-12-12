@@ -1,6 +1,8 @@
 # colofon-to-caatinga
 
-**Caatinga Bounties · Caatinga Developer Experience (DevEx)**
+**Caatinga Bounties · Caatinga Developer Experience (DevEx)** · submission by `ThaisFReis`
+
+> Start with [CONTRIBUTIONS.md](CONTRIBUTIONS.md). It has the full case for each fix. This page is the index.
 
 We built [Colofon](https://github.com/ThaisFReis/colofon), a private inheritance protocol on Soroban, with
 [Caatinga](https://github.com/Dione-b/caatinga) for every step. It has seven contracts and three Groth16 circuits, and
@@ -10,12 +12,14 @@ building a real project, and the full log.
 
 ## Contributions
 
+**A is the main contribution**: it fixes a listed issue (#334) where a silent wrong write could break a deployed verifier. B, C and D are smaller fixes from the same friction log. All four PRs are open on Caatinga and were opened on 12 December 2026; each is small and independent.
+
 | PR | Problem a Caatinga user hits | Friction log | Pull request |
 | --- | --- | --- | --- |
-| A | With two circuits, `ctg zk build --embed-vk` silently overwrites the first circuit's key and tells you to upgrade the wrong contract | 22, issue #334 | _pending_ |
-| B | A check that passes in `ctg wire` fails in `ctg smoke` when `expect` is an object with a placeholder | 14 | _pending_ |
-| C | A contract error without a doc comment reaches the app as `"returned a contract error: ."`, with no number | 17 | _pending_ |
-| D | ZK onboarding: circomlib's Poseidon uses BN254 parameters and silently disagrees with a BLS12-381 circuit (a day lost); the required `main.circom` entry file; a tutorial command that does not exist | 7, 5, 1 | _pending_ |
+| A | With two circuits, `ctg zk build --embed-vk` silently overwrites the first circuit's key and tells you to upgrade the wrong contract | 22, issue #334 | [#400](https://github.com/Dione-b/caatinga/pull/400) (draft; API shape awaiting confirmation in [#334](https://github.com/Dione-b/caatinga/issues/334#issuecomment-7644172576)) |
+| B | A check that passes in `ctg wire` fails in `ctg smoke` when `expect` is an object with a placeholder | 14 | [#403](https://github.com/Dione-b/caatinga/pull/403) |
+| C | A contract error without a doc comment reaches the app as `"returned a contract error: ."`, with no number | 17 | [#402](https://github.com/Dione-b/caatinga/pull/402) |
+| D | ZK onboarding: circomlib's Poseidon uses BN254 parameters and silently disagrees with a BLS12-381 circuit (a day lost); the required `main.circom` entry file; a tutorial command that does not exist | 7, 5, 1 | [#401](https://github.com/Dione-b/caatinga/pull/401) |
 
 **[CONTRIBUTIONS.md](CONTRIBUTIONS.md)** covers each contribution:
 
@@ -28,15 +32,33 @@ building a real project, and the full log.
 ## Why these are real problems, not code-reading findings
 
 - Every problem has a dated entry in Colofon's friction log, written before any fix existed.
-- Colofon's public code still carries the workaround for each one, with a comment that points to the log.
-- Other contributors fixed other entries of the same log on their own: #357, #391, #393, and #399 for the verifier
-  issue. We did not duplicate those.
+- Colofon's public code still shows how we worked around each one. Most of them have a comment that points to the log
+  entry.
+- Other contributors fixed other problems from the same log on their own: #357 and #391/#393 are merged, and the
+  open PR #399 fixes the verifier that accepts `x` and `x + r`, which we also hit in Colofon's nullifier. We did not
+  duplicate those.
 
 ## Results on Caatinga 3.16.0
 
-Each fix is on its own branch from Caatinga `main` (`934efd0`). All nine steps of Caatinga's CI pass on each branch.
-In fixes A, B and C, the new tests fail without the fix and pass with it. The numbers and logs are in
+Each fix is on its own branch from Caatinga `main` (`934efd0`). The nine steps of Caatinga's main CI job pass on each
+branch (obfuscation guard, lint, format, version alignment, typecheck, docs check, template imports, build, test).
+Fix A also passes the CI job that runs the Rust embedded-VK equivalence test. The jobs that need a Stellar network were
+not run. In fixes A, B and C, the new tests fail without the fix and pass with it. The numbers and logs are in
 [CONTRIBUTIONS.md](CONTRIBUTIONS.md#test-results-on-caatinga-3160) and [`evidence/3.16.0/`](evidence/3.16.0/).
+
+### Check one result yourself
+
+In a Caatinga checkout at `934efd0`, apply fix B, put the original source back and run its test:
+
+```bash
+git checkout fix/smoke-object-expect
+git checkout origin/main -- packages/core/src/contracts/run-smoke.ts   # remove the fix, keep the test
+pnpm --filter @caatinga/core exec vitest run src/contracts/run-smoke.test.ts   # 1 failed | 4 passed
+git checkout fix/smoke-object-expect -- packages/core/src/contracts/run-smoke.ts
+pnpm --filter @caatinga/core exec vitest run src/contracts/run-smoke.test.ts   # 5 passed
+```
+
+The same method gives the red/green logs for A and C in [`evidence/3.16.0/`](evidence/3.16.0/).
 
 ## Repository layout
 

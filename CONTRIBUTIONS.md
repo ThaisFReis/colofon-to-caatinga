@@ -18,15 +18,15 @@ The problems did not come from reading Caatinga's code looking for something to 
 
 - **They were written down before any fix existed.** Each entry in Colofon's friction log has the date we hit it:
   1 December for items 1, 5, 7 and 14, 4 December for item 17, and 9 December for item 22. The fixes came later.
-- **Colofon still carries the workarounds.** Each one is in public code, with a comment that points to the friction log
-  entry. They are linked in each section below. All links point to commit
+- **Colofon's public code still shows how we worked around each one.** Most have a comment that points to the friction
+  log entry. They are linked in each section below. All links point to commit
   [`d7b4b7b`](https://github.com/ThaisFReis/colofon/commit/d7b4b7b) on Colofon's `main`.
 - **Every problem was reproduced on a clean Caatinga checkout** (3.14.2, `4ec7780`), separate from Colofon. The source
   files involved are unchanged in 3.16.0 (`934efd0`), checked on 11 December 2026.
 - **Other contributors fixed the other problems in the log on their own.** Items 8 and 9 (contract IDs and numbers
   read as identity aliases) were fixed in #357. Items 6 and 13 (bindings warnings without a frontend) were fixed in
   #391 and #393. The missing transaction hash after `ctg invoke` was fixed in #389. The verifier that accepts `x` and
-  `x + r`, which we found in Colofon's own nullifier, is fixed by #399. We are not sending a fix for any of those. We
+  `x + r`, which we found in Colofon's own nullifier, is being fixed by the open PR #399. We are not sending a fix for any of those. We
   mention them because they show the friction log was recording real problems.
 
 ## Test results on Caatinga 3.16.0
@@ -47,7 +47,7 @@ CI: `check:obfuscation`, `lint`, `format:check`, `check:versions`, `typecheck`, 
 
 ## 1. `ctg zk build --embed-vk` overwrote the wrong verifier key (#334)
 
-**PR:** _link once opened_ · friction log item 22 · issue
+**PR:** [#400](https://github.com/Dione-b/caatinga/pull/400) (draft until the maintainer confirms the API shape) · friction log item 22 · issue
 [#334](https://github.com/Dione-b/caatinga/issues/334)
 
 ### Where Colofon hit it
@@ -127,7 +127,7 @@ which is exactly when an overwritten key costs the most.
 
 ## 2. `ctg smoke` failed checks that `ctg wire` passed (friction item 14)
 
-**PR:** _link once opened_ · friction log item 14
+**PR:** [#403](https://github.com/Dione-b/caatinga/pull/403) · friction log item 14
 
 ### Where Colofon hit it
 
@@ -185,7 +185,7 @@ which is what multi-contract projects do.
 
 ## 3. Contract errors reached the app with no number (friction item 17)
 
-**PR:** _link once opened_ · friction log item 17
+**PR:** [#402](https://github.com/Dione-b/caatinga/pull/402) · friction log item 17
 
 ### Where Colofon hit it
 
@@ -260,7 +260,7 @@ something an interface can act on, instead of a blank message.
 
 ## 4. ZK onboarding: Poseidon parameters, the entry file and a broken tutorial command (friction items 7, 5 and 1)
 
-**PR:** _link once opened_ · friction log items 7, 5 and 1
+**PR:** [#401](https://github.com/Dione-b/caatinga/pull/401) · friction log items 7, 5 and 1
 
 ### Where Colofon hit it
 
