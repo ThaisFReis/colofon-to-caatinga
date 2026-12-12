@@ -102,7 +102,8 @@ nothing on screen pointed to the cause.
 - Colocated tests in `build-circuit.test.ts`, `zk-build.command.test.ts`, `zk-invoke.command.test.ts` and
   `invoke-verifier-trap.test.ts`.
 - An end-to-end run with real Circom 2.1.9 and snarkjs 0.7.5, with three circuits and three verifier crates. One crate
-  is configured with an absolute path ([log](evidence/3.14.2/334-local-multi-circuit.log),
+  is configured with an absolute path. We ran it on 3.14.2 and again on the 3.16.0 branch, with the same result
+  ([3.16.0 log](evidence/3.16.0/A-334-multi-circuit.log), [3.14.2 log](evidence/3.14.2/334-local-multi-circuit.log),
   [script](evidence/3.14.2/repro/334-multi-circuit-local.sh)):
   - each key went to its own crate, and snarkjs verified all three proofs;
   - after rebuilding one circuit, only its own `vk.rs` hash changed;

@@ -1,0 +1,120 @@
+Local fixture: real Circom and snarkjs, fresh noninteractive ceremony entropy, no RPC.
+
+$ ctg zk build missing_mapping --embed-vk
+
+──────────────────────────────────────────────────
+  ✖ Error
+──────────────────────────────────────────────────
+  Verifier contract not configured for circuit "missing_mapping".
+
+  Code: CAATINGA_INVALID_CONFIG
+
+  Hint: Set zk.circuits.missing_mapping.verifierContract to a contract in caatinga.config.ts.
+──────────────────────────────────────────────────
+Verified early failure (exit 1, no artifacts): missing_mapping
+
+$ ctg zk build missing_src --embed-vk
+ℹ Network: testnet (config)
+
+──────────────────────────────────────────────────
+  ✖ Error
+──────────────────────────────────────────────────
+  Source directory for verifier "unprepared_verifier" does not exist: "<tmp>/unprepared/src".
+
+  Code: CAATINGA_INVALID_CONFIG
+
+  Hint: Set contracts.unprepared_verifier.path to a verifier crate with a src directory.
+──────────────────────────────────────────────────
+Verified early failure (exit 1, no artifacts): missing_src
+
+$ ctg zk build addition --embed-vk
+ℹ Network: testnet (config)
+⚠ `--embed-vk` writes contracts/sum-check/src/vk.rs for the `verify_proof_embedded` entrypoint.
+⚠ The key is compiled into the contract: run `ctg build add_verifier` and `ctg upgrade add_verifier --source <admin>` (same contractId) before `ctg zk invoke addition --embed-vk`. A verifier deployed without an upgrade entrypoint needs one `ctg deploy add_verifier --upgrade` (new contractId) instead.
+⚠ Prefer the dynamic VK flow (`verify_proof`) while the circuit is still changing; embedded VK suits a frozen circuit.
+ℹ Building circuit "addition" with curve bls12381...
+ℹ Using cached circom v2.1.9
+ℹ Compiling <tmp>/circuits/addition/main.circom...
+ℹ Using cached snarkjs v0.7.5
+ℹ Using cached powers-of-tau (bls12-381, size 8)
+ℹ Running Groth16 trusted setup...
+✔ Built circuit "addition"
+⚠ Single-party development trusted setup (network: testnet). Do not use on mainnet for production.
+⚠ New proving and verification keys were generated: re-run `ctg zk prove addition` before invoking.
+
+$ ctg zk prove addition
+ℹ Using cached snarkjs v0.7.5
+✔ Generated proof for circuit "addition"
+ℹ Proof written to: .artifacts/zk/addition/proof.json
+[INFO]  snarkJS: OK!
+
+$ ctg zk build multiplication --embed-vk
+ℹ Network: testnet (config)
+⚠ `--embed-vk` writes crates/product-check/src/vk.rs for the `verify_proof_embedded` entrypoint.
+⚠ The key is compiled into the contract: run `ctg build product_verifier` and `ctg upgrade product_verifier --source <admin>` (same contractId) before `ctg zk invoke multiplication --embed-vk`. A verifier deployed without an upgrade entrypoint needs one `ctg deploy product_verifier --upgrade` (new contractId) instead.
+⚠ Prefer the dynamic VK flow (`verify_proof`) while the circuit is still changing; embedded VK suits a frozen circuit.
+ℹ Building circuit "multiplication" with curve bls12381...
+ℹ Using cached circom v2.1.9
+ℹ Compiling <tmp>/circuits/multiplication/main.circom...
+ℹ Using cached snarkjs v0.7.5
+ℹ Using cached powers-of-tau (bls12-381, size 8)
+ℹ Running Groth16 trusted setup...
+✔ Built circuit "multiplication"
+⚠ Single-party development trusted setup (network: testnet). Do not use on mainnet for production.
+⚠ New proving and verification keys were generated: re-run `ctg zk prove multiplication` before invoking.
+
+$ ctg zk prove multiplication
+ℹ Using cached snarkjs v0.7.5
+✔ Generated proof for circuit "multiplication"
+ℹ Proof written to: .artifacts/zk/multiplication/proof.json
+[INFO]  snarkJS: OK!
+
+$ ctg zk build square --embed-vk
+ℹ Network: testnet (config)
+⚠ `--embed-vk` writes absolute/square-check/src/vk.rs for the `verify_proof_embedded` entrypoint.
+⚠ The key is compiled into the contract: run `ctg build square_verifier` and `ctg upgrade square_verifier --source <admin>` (same contractId) before `ctg zk invoke square --embed-vk`. A verifier deployed without an upgrade entrypoint needs one `ctg deploy square_verifier --upgrade` (new contractId) instead.
+⚠ Prefer the dynamic VK flow (`verify_proof`) while the circuit is still changing; embedded VK suits a frozen circuit.
+ℹ Building circuit "square" with curve bls12381...
+ℹ Using cached circom v2.1.9
+ℹ Compiling <tmp>/circuits/square/main.circom...
+ℹ Using cached snarkjs v0.7.5
+ℹ Using cached powers-of-tau (bls12-381, size 8)
+ℹ Running Groth16 trusted setup...
+✔ Built circuit "square"
+⚠ Single-party development trusted setup (network: testnet). Do not use on mainnet for production.
+⚠ New proving and verification keys were generated: re-run `ctg zk prove square` before invoking.
+
+$ ctg zk prove square
+ℹ Using cached snarkjs v0.7.5
+✔ Generated proof for circuit "square"
+ℹ Proof written to: .artifacts/zk/square/proof.json
+[INFO]  snarkJS: OK!
+addition: public result 7, embedded key contracts/sum-check/src/vk.rs
+multiplication: public result 12, embedded key crates/product-check/src/vk.rs
+square: public result 9, embedded key absolute/square-check/src/vk.rs
+
+Generated checksums:
+147eab1086ab14936ca37fe67f04d5c862e8f4dd522fd37296e40cbedb276f34  contracts/sum-check/src/vk.rs
+e9d457d905d2201948add23a115d1620c339aa9265f125eabebbd6289fff484e  crates/product-check/src/vk.rs
+e4b5f06618468710d824a2db40a8f9361c24c029e3442e62d20e27e1ab0f6c05  absolute/square-check/src/vk.rs
+
+$ ctg zk build addition --embed-vk
+ℹ Network: testnet (config)
+⚠ `--embed-vk` writes contracts/sum-check/src/vk.rs for the `verify_proof_embedded` entrypoint.
+⚠ The key is compiled into the contract: run `ctg build add_verifier` and `ctg upgrade add_verifier --source <admin>` (same contractId) before `ctg zk invoke addition --embed-vk`. A verifier deployed without an upgrade entrypoint needs one `ctg deploy add_verifier --upgrade` (new contractId) instead.
+⚠ Prefer the dynamic VK flow (`verify_proof`) while the circuit is still changing; embedded VK suits a frozen circuit.
+ℹ Building circuit "addition" with curve bls12381...
+ℹ Using cached circom v2.1.9
+ℹ Compiling <tmp>/circuits/addition/main.circom...
+ℹ Using cached snarkjs v0.7.5
+ℹ Using cached powers-of-tau (bls12-381, size 8)
+ℹ Running Groth16 trusted setup...
+✔ Built circuit "addition"
+⚠ Single-party development trusted setup (network: testnet). Do not use on mainnet for production.
+⚠ New proving and verification keys were generated: re-run `ctg zk prove addition` before invoking.
+
+Unchanged after rebuilding addition:
+contracts/verifier/src/vk.rs: SUCESSO
+crates/product-check/src/vk.rs: SUCESSO
+absolute/square-check/src/vk.rs: SUCESSO
+Rebuilt circuit changed its own key: ac9f257eed36ce0f1050d025ade099980a2b158c4811f2e598a21aec3378de78  contracts/sum-check/src/vk.rs

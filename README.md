@@ -42,7 +42,7 @@ building a real project, and the full log.
 
 Each fix is on its own branch from Caatinga `main` (`934efd0`). The nine steps of Caatinga's main CI job pass on each
 branch (obfuscation guard, lint, format, version alignment, typecheck, docs check, template imports, build, test).
-Fix A also passes the CI job that runs the Rust embedded-VK equivalence test. The jobs that need a Stellar network were
+Fix A also passes the CI job that runs the Rust embedded-VK equivalence test, and a three-circuit run with real circom and snarkjs (no network). The jobs that need a Stellar network were
 not run. In fixes A, B and C, the new tests fail without the fix and pass with it. The numbers and logs are in
 [CONTRIBUTIONS.md](CONTRIBUTIONS.md#test-results-on-caatinga-3160) and [`evidence/3.16.0/`](evidence/3.16.0/).
 
